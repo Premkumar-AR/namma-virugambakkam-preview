@@ -221,7 +221,7 @@
 }
 .nv-about {
   display: grid;
-  grid-template-columns: 0.98fr 1.07fr;
+  grid-template-columns: minmax(0, 0.98fr) minmax(0, 1.07fr);
   gap: 0 5%;
 }
 .nv-about-photo {
@@ -848,4 +848,18 @@
   .nv-section {
     break-inside: avoid;
   }
+}
+
+/* Keep the About photograph and editable copy within the available width. */
+.nv-about > *, .nv-about-copy { min-width: 0; }
+.nv-about-copy .nv-button { max-width: 100%; white-space: normal; text-align: start; }
+.nv-about-copy h2, .nv-about-copy h3, .nv-about .nv-section-signoff > span { overflow-wrap: anywhere; }
+@media (max-width: 800px) {
+  .nv-about { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .nv-about-photo { max-width: 560px; }
+  .nv-about-copy { padding-top: 0; }
+  .nv-about-copy h2 { font-size: clamp(30px, 7.5vw, 44px); line-height: 1.55; }
+  .nv-about-copy h3 { font-size: 24px; }
+  .nv-about-copy .nv-body, .nv-about-copy .nv-mla-role { font-size: 16px; }
+  .nv-about-copy .nv-button { font-size: 14px; }
 }

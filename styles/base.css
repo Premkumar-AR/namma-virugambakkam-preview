@@ -17,6 +17,5 @@ dialog.nv-dialog h2{font-size:26px;line-height:1.6;margin:0 30px 20px 0}
 .nv-native-menu summary::-webkit-details-marker{display:none}
 .nv-native-menu[open] .nv-mobile-nav{display:flex}
 .nv-header .nv-native-menu .nv-mobile-nav{top:100%;left:0;right:0;position:absolute;background:#fffcf7;box-shadow:0 12px 20px #37000d0d;z-index:30}
-.nv-about .nv-photo-about{background-size:cover;background-position:center}
 @media(max-width:1050px){.nv-native-menu{display:block}.nv-header .nv-native-menu summary.nv-menu{display:grid;place-items:center;min-width:44px;min-height:44px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

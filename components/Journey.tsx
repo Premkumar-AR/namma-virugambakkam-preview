@@ -70,15 +70,41 @@ export function Journey({ lang, children }: { lang: Language; children: ReactNod
   const section = useRef<HTMLElement>(null)
   useEffect(() => {
     const element = section.current
-    if (!element || matchMedia("(prefers-reduced-motion: reduce)").matches) return
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        element.classList.add("has-entered")
-        observer.disconnect()
-      }
-    }, { threshold: 0.08 })
-    observer.observe(element)
-    return () => observer.disconnect()
+    const preference = matchMedia("(prefers-reduced-motion: reduce)")
+    if (!element || preference.matches || !("IntersectionObserver" in window)) return
+    const items = [...element.querySelectorAll<HTMLElement>(".nv-explore-reveal")]
+    const reveal = (item: HTMLElement) => {
+      item.classList.remove("is-pending")
+      item.classList.add("is-revealed")
+      observer.unobserve(item)
+    }
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) reveal(entry.target as HTMLElement)
+      })
+    }, { threshold: 0.12, rootMargin: "0px 0px -24px 0px" })
+    items.forEach(item => {
+      item.classList.add("is-pending")
+      observer.observe(item)
+    })
+    // Keyboard navigation and a changed motion preference always expose content.
+    const exposeFocused = (event: FocusEvent) => {
+      if (!(event.target instanceof Element)) return
+      const item = event.target.closest<HTMLElement>(".nv-explore-reveal")
+      if (item) reveal(item)
+    }
+    const restore = () => {
+      observer.disconnect()
+      items.forEach(item => item.classList.remove("is-pending", "is-revealed"))
+    }
+    const motionChanged = () => { if (preference.matches) restore() }
+    element.addEventListener("focusin", exposeFocused)
+    preference.addEventListener("change", motionChanged)
+    return () => {
+      restore()
+      element.removeEventListener("focusin", exposeFocused)
+      preference.removeEventListener("change", motionChanged)
+    }
   }, [])
   const viewport = useRef<HTMLDivElement>(null)
   const drag = useRef<{
@@ -197,7 +223,7 @@ export function Journey({ lang, children }: { lang: Language; children: ReactNod
       <section className="nv-explore" ref={section} aria-labelledby="explore-heading">
         <span id="explore" className="nv-explore-anchor" tabIndex={-1} />
         <div className="nv-explore-layout">
-          <div className="nv-explore-heading">
+          <div className="nv-explore-heading nv-explore-reveal">
             <p className="nv-explore-eyebrow">{t("நம்ம விருகம்பாக்கம்", "NAMMA VIRUGAMBAKKAM")}</p>
             <h2 id="explore-heading">
               {t("ஒவ்வொரு தெருவும்.", "Every street.")}
@@ -208,17 +234,17 @@ export function Journey({ lang, children }: { lang: Language; children: ReactNod
               "Choose your area. Stay connected with your constituency.",
             )}</p>
           </div>
-          <div className="nv-explore-panorama" aria-hidden="true">
+          <div className="nv-explore-panorama nv-explore-reveal" aria-hidden="true">
             <img src={asset("/assets/images/virugambakkam-streetscape-v2.opt.webp")} width={1400} height={470} loading="lazy" decoding="async" alt="" />
           </div>
-          <label className="nv-explore-select" htmlFor="explore-area">
+          <label className="nv-explore-select nv-explore-reveal" htmlFor="explore-area">
             <span>{t("உங்கள் பகுதி", "Your area")}</span>
             <select id="explore-area" value={zoneId} onChange={event => chooseZone(event.target.value as ZoneId)}>
               {zones.map(item => <option key={item.id} value={item.id}>{item.name[lang]}</option>)}
             </select>
             <ChevronDown size={20} aria-hidden="true" />
           </label>
-          <figure className="nv-explore-map">
+          <figure className="nv-explore-map nv-explore-reveal">
             <div
               className={`nv-explore-viewport${dragging ? " is-dragging" : ""}${view.zoom > 1 ? " is-zoomed" : ""}`}
               ref={viewport}
@@ -262,13 +288,13 @@ export function Journey({ lang, children }: { lang: Language; children: ReactNod
             <figcaption>{t("மாதிரி வரைபடம் · எல்லைகள் மற்றும் இடங்கள் உறுதிசெய்யப்படும்.", "Illustrative map · boundaries and locations to be verified.")}</figcaption>
             {view.zoom > 1 && <p className="nv-explore-pan-hint"><Move size={14} />{t("இழுத்து நகர்த்துங்கள்", "Drag to explore")}</p>}
           </figure>
-          <fieldset className="nv-explore-categories">
+          <fieldset className="nv-explore-categories nv-explore-reveal">
             <legend className="sr-only">{t("வரைபடத் தகவல் வகை", "Map information category")}</legend>
             {categories.map(item => (
               <button type="button" key={item.id} aria-pressed={categoryId === item.id} aria-controls="explore-details" onClick={() => setCategoryId(item.id)}>{item.label[lang]}</button>
             ))}
           </fieldset>
-          <article id="explore-details" className="nv-explore-details" aria-labelledby="area-story-heading" aria-live="polite" aria-atomic="true">
+          <article id="explore-details" className="nv-explore-details nv-explore-reveal" aria-labelledby="area-story-heading" aria-live="polite" aria-atomic="true">
             <div key={`${zoneId}-${categoryId}`} className="nv-explore-details-content">
               <p className="nv-explore-zone">{zone.name[lang]}</p>
               <h3 id="area-story-heading">{category.title[lang]}</h3>

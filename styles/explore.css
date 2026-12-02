@@ -45,8 +45,6 @@
 .nv-explore-area-link { display: inline-block; background: none; color: #a40720; border: 0; padding: 14px 0 8px; min-height: 44px; font: inherit; font-size: 16px; text-decoration: underline; text-underline-offset: 5px; cursor: pointer; }
 .nv-explore :is(button, select, [tabindex="0"]):focus-visible { outline: 3px solid #a40720; outline-offset: 4px; }
 .nv-explore-details-content { animation: nv-explore-details-in .22s ease both; }
-.nv-explore.has-entered .nv-explore-heading { animation: nv-explore-enter .6s ease both; }
-@keyframes nv-explore-enter { from { opacity: .6; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 @keyframes nv-explore-details-in { from { opacity: .65; } to { opacity: 1; } }
 @media (min-width: 801px) {
   /* Reuse the existing street seam without showing two street images. */
@@ -77,7 +75,6 @@
   .nv-explore-details h3 { font-size: clamp(20px, 4.7vw, 26px); }
   .nv-explore-map figcaption { text-align: center; }
   .nv-explore-tools { bottom: 72px; }
-  .nv-explore.has-entered .nv-explore-heading { animation: none; }
 }
 @media (max-width: 360px) {
   .nv-explore-categories { gap: 8px; }
@@ -89,3 +86,32 @@
   .nv-explore *, .nv-explore *::after { animation: none !important; transition: none !important; }
 }
 @media print { .nv-explore { margin-top: 0; } .nv-explore-tools { display: none; } }
+
+/* Each block enters once as it reaches the viewport, without scroll pinning. */
+.nv-explore-reveal { --reveal-distance: 22px; --reveal-scale: 1; --reveal-delay: 0ms; }
+.nv-explore-reveal.is-pending { opacity: 0; transform: translateY(var(--reveal-distance)) scale(var(--reveal-scale)); pointer-events: none; }
+.nv-explore-reveal.is-revealed { animation: nv-explore-scroll-in .75s cubic-bezier(.2,.65,.25,1) var(--reveal-delay) both; }
+.nv-explore-map.nv-explore-reveal { --reveal-distance: 28px; --reveal-scale: .975; --reveal-delay: 70ms; }
+.nv-explore-select.nv-explore-reveal { --reveal-delay: 70ms; }
+.nv-explore-categories.nv-explore-reveal { --reveal-delay: 100ms; }
+.nv-explore-details.nv-explore-reveal { --reveal-delay: 140ms; }
+.nv-explore-heading.is-revealed .nv-explore-eyebrow::after { transform-origin: left; animation: nv-explore-rule-in .6s .15s cubic-bezier(.2,.65,.25,1) both; }
+.nv-explore-map.is-revealed .nv-explore-pin { animation: nv-explore-marker-in .5s .35s ease both; }
+.nv-explore-map.is-revealed .nv-explore-pin:nth-of-type(2) { animation-delay: .46s; }
+.nv-explore-map.is-revealed .nv-explore-pin:nth-of-type(3) { animation-delay: .57s; }
+.nv-explore-reveal:focus-within { opacity: 1; transform: none; pointer-events: auto; animation: none; }
+@keyframes nv-explore-scroll-in {
+  from { opacity: 0; transform: translateY(var(--reveal-distance)) scale(var(--reveal-scale)); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes nv-explore-rule-in { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes nv-explore-marker-in { from { opacity: 0; } to { opacity: 1; } }
+@media (max-width: 800px) {
+  .nv-explore-reveal, .nv-explore-map.nv-explore-reveal { --reveal-distance: 14px; --reveal-scale: 1; --reveal-delay: 0ms; }
+  .nv-explore-reveal.is-revealed { animation-duration: .55s; }
+  .nv-explore-select.nv-explore-reveal, .nv-explore-categories.nv-explore-reveal, .nv-explore-details.nv-explore-reveal { --reveal-delay: 0ms; }
+}
+@media (prefers-reduced-motion: reduce), print {
+  .nv-explore-reveal.is-pending, .nv-explore-reveal.is-revealed { opacity: 1; transform: none; pointer-events: auto; animation: none; }
+  .nv-explore-reveal *, .nv-explore-reveal *::after { animation: none !important; }
+}
