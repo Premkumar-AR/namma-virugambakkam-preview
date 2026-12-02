@@ -1,0 +1,7 @@
+:HL["/namma-virugambakkam-preview/_next/static/chunks/2_ljivwkk5_y5.css","style"]
+:HL["/namma-virugambakkam-preview/assets/intro/whistle.opt.webp","image",{"fetchPriority":"high"}]
+:HL["/namma-virugambakkam-preview/assets/intro/midnight-burgundy.opt.webp","image",{"fetchPriority":"high"}]
+:HL["/namma-virugambakkam-preview/intro/vendor/gsap.min.js","script"]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":{"n":"locale","t":"oc","k":"en","s":[]},"h":65648,"c":"$Q2"}]]
+0:{"b":"1XpcllnfHQxsRxZ4Y5yWH","t":{"t":{"s":"","h":131152,"c":"$Q1"}}}

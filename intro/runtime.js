@@ -13,10 +13,10 @@ const extras = [$('#hero-header'), $('#hero-disc'), $('#intro-street')]
 const motionPreference = matchMedia('(prefers-reduced-motion: reduce)')
 const reduced = () => motionPreference.matches || new URLSearchParams(location.search).get('motion') === 'reduce'
 let phase = 'loading', flag, whistle, timeline, generation = 0, flagReady = false, whistleReady = false, siteReady = false
-let lastWidth = innerWidth, completed = false, fallback = false, initTimer
+let lastWidth = innerWidth, completed = false, fallback = false, initTimer, safetyTimer
 let cueStarted = false, cueDone = false
 const disposers = []
-const on = (target, name, listener) => { target.addEventListener(name, listener); disposers.push(() => target.removeEventListener(name, listener)) }
+const on = (target, name, listener, options) => { target.addEventListener(name, listener, options); disposers.push(() => target.removeEventListener(name, listener, options)) }
 function setPhase(value) { phase = value; stage.dataset.phase = value }
 function showWhistleFallback() {
   whistleCanvas.style.opacity = '0'; whistleFallback.style.visibility = 'visible'
@@ -48,7 +48,7 @@ function preparePortrait() {
 function stopRenderers() { whistle?.pause(); flag?.pause() }
 function finish(notify = true) {
   if (completed) return
-  completed = true; generation++; clearTimeout(initTimer)
+  completed = true; generation++; clearTimeout(initTimer); clearTimeout(safetyTimer)
   timeline?.kill(); stopRenderers()
   gsap.killTweensOf([curtain, group, ...parts, ...extras, portrait])
   gsap.set(stage, { autoAlpha: 0 })
@@ -57,6 +57,7 @@ function finish(notify = true) {
   document.documentElement.classList.remove('intro-running')
   setPhase('complete')
   if (notify) onComplete()
+  window.scrollTo({ top: 0, behavior: 'instant' })
   if (stage.contains(document.activeElement)) {
     const heading = $('#motion-heading'); heading.tabIndex = -1; heading.focus({ preventScroll: true })
   }
@@ -92,7 +93,7 @@ function waiting() {
   gsap.set(continueButton, { autoAlpha: 1 })
   loader.inert = true; curtain.inert = false
   continueButton.disabled = false
-  setPhase('waiting'); onReady()
+  clearTimeout(safetyTimer); setPhase('waiting'); onReady()
   whistle?.destroy()
 }
 function openCircle() {
@@ -139,6 +140,7 @@ function reveal() {
 
 async function start() {
   const token = ++generation
+  safetyTimer = setTimeout(() => { if (!completed) finish() }, 20000)
   document.documentElement.classList.add('intro-running')
   window.scrollTo({ top: 0, behavior: 'instant' })
   hero.inert = true; loader.inert = false; curtain.inert = true
@@ -147,6 +149,37 @@ async function start() {
   gsap.set(parts, { autoAlpha: 0, y: 18 }); gsap.set(extras, { autoAlpha: 0 })
   preparePortrait()
   on(continueButton, 'click', reveal)
+  // A deliberate downward scroll or upward swipe is also a Continue gesture.
+  // Only the waiting flag accepts input; the loader and reveal remain uninterrupted.
+  let wheelDistance = 0, lastWheelTime = 0, touchStart = null
+  on(stage, 'wheel', event => {
+    if (phase !== 'waiting' || event.ctrlKey) return
+    if (event.deltaY <= 0 || Math.abs(event.deltaX) > event.deltaY) {
+      wheelDistance = 0
+      return
+    }
+    event.preventDefault()
+    if (event.timeStamp - lastWheelTime > 250) wheelDistance = 0
+    lastWheelTime = event.timeStamp
+    wheelDistance += event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? innerHeight : 1)
+    if (wheelDistance >= 24) reveal()
+  }, { passive: false })
+  on(stage, 'touchstart', event => {
+    const touch = event.touches[0]
+    touchStart = phase === 'waiting' && event.touches.length === 1 ? { x: touch.clientX, y: touch.clientY } : null
+  }, { passive: true })
+  on(stage, 'touchmove', event => {
+    if (phase !== 'waiting' || !touchStart || event.touches.length !== 1) return
+    const touch = event.touches[0]
+    const distance = touchStart.y - touch.clientY
+    if (distance >= 24 && distance > Math.abs(touch.clientX - touchStart.x)) {
+      event.preventDefault()
+      touchStart = null
+      reveal()
+    }
+  }, { passive: false })
+  on(stage, 'touchend', () => { touchStart = null }, { passive: true })
+  on(stage, 'touchcancel', () => { touchStart = null }, { passive: true })
   on(flagCanvas, 'renderererror', showFlagFallback)
   const whistleObserver = new MutationObserver(() => {
     if (whistleCanvas.dataset.renderer === 'fallback' || whistleCanvas.dataset.state === 'fallback') showWhistleFallback()
@@ -155,7 +188,7 @@ async function start() {
   disposers.push(() => whistleObserver.disconnect())
   initTimer = setTimeout(() => { if (!completed && phase === 'loading') $('#load-status').textContent = 'தயாராகிறது… இணையதளத்திற்குச் செல்லலாம்' }, 8000)
 
-  const createWhistle = createWhistleRenderer(whistleCanvas, { src: `${assetBase}whistle.webp`, reducedMotion: reduced(), onComplete: () => {
+  const createWhistle = createWhistleRenderer(whistleCanvas, { src: `${assetBase}whistle.opt.webp`, reducedMotion: reduced(), onComplete: () => {
     if (token !== generation) return
     whistleReady = true; stage.dataset.whistleComplete = 'true'; whistleCue()
   } }).then(renderer => {
@@ -168,7 +201,7 @@ async function start() {
     if (token !== generation) return
     showWhistleFallback(); whistleReady = true; whistleCue()
   })
-  const createFlag = createFlagRenderer(flagCanvas, { desktopSrc: `${assetBase}flag-desktop.webp`, mobileSrc: `${assetBase}flag-mobile.webp`, reducedMotion: reduced(), onError: showFlagFallback }).then(renderer => {
+  const createFlag = createFlagRenderer(flagCanvas, { desktopSrc: `${assetBase}flag-desktop.opt.webp`, mobileSrc: `${assetBase}flag-mobile.opt.webp`, reducedMotion: reduced(), onError: showFlagFallback }).then(renderer => {
     if (token !== generation) { renderer.destroy(); return }
     flag = renderer; flag.pause(); flag.setExit(0)
     if (flagCanvas.dataset.state === 'fallback') showFlagFallback()
