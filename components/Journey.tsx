@@ -2,29 +2,24 @@
 
 import {
   ArrowRight,
-  CalendarDays,
   ChevronDown,
   LocateFixed,
-  MapPin,
   Minus,
   Move,
-  Newspaper,
   Plus,
-  Route,
 } from "lucide-react"
 import {
   type CSSProperties,
   type KeyboardEvent,
   type PointerEvent,
   type ReactNode,
-  useId,
+  useEffect,
   useRef,
   useState,
 } from "react"
 import { Dialog } from "@/components/ui/Dialog"
 import { asset } from "@/lib/assets"
 import { type Language, text } from "@/lib/content"
-import { useMotionJourney } from "@/hooks/useMotionJourney"
 
 const zones = [
   { id: "north", name: text("வடக்குப் பகுதி", "Northern zone"), x: 74, y: 23 },
@@ -34,8 +29,7 @@ const zones = [
 const categories = [
   {
     id: "updates",
-    icon: Newspaper,
-    label: text("தொகுதிச் செய்திகள்", "Local updates"),
+    label: text("செய்திகள்", "Updates"),
     title: text("உங்கள் பகுதி. உங்கள் குரல்.", "Your neighbourhood, connected."),
     description: text(
       "உங்கள் பகுதியில் நடைபெறும் பணிகள் மற்றும் அலுவலகத் தகவல்களை அறியுங்கள்.",
@@ -44,8 +38,7 @@ const categories = [
   },
   {
     id: "meetings",
-    icon: CalendarDays,
-    label: text("மக்கள் சந்திப்புகள்", "Public meetings"),
+    label: text("சந்திப்புகள்", "Meetings"),
     title: text("சந்திப்போம். பேசுவோம்.", "Meet. Listen. Connect."),
     description: text(
       "மக்கள் சந்திப்புகள் மற்றும் குறைதீர் முகாம்களின் உறுதிசெய்யப்பட்ட விவரங்கள் இங்கே பகிரப்படும்.",
@@ -54,8 +47,7 @@ const categories = [
   },
   {
     id: "followup",
-    icon: Route,
-    label: text("அலுவலகத் தொடர்நடவடிக்கை", "Office follow-up"),
+    label: text("தொடர்நடவடிக்கை", "Follow-up"),
     title: text("உங்கள் கோரிக்கையின் பயணம்.", "Follow your concern’s journey."),
     description: text(
       "கோரிக்கையைப் பதிவு செய்யுங்கள். தனிப்பட்ட குறியீட்டுடன் அதன் முன்னேற்றத்தைப் பின்தொடருங்கள்.",
@@ -75,9 +67,19 @@ export function Journey({ lang, children }: { lang: Language; children: ReactNod
   const [view, setView] = useState<MapView>(initialView)
   const [dragging, setDragging] = useState(false)
   const [detailOpen, setDetailOpen] = useState(false)
-  const motion = useMotionJourney(view, zoneId)
-  const routeId = `nv-route-${useId().replace(/:/g, "")}`
-  const maskId = `${routeId}-mask`
+  const section = useRef<HTMLElement>(null)
+  useEffect(() => {
+    const element = section.current
+    if (!element || matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        element.classList.add("has-entered")
+        observer.disconnect()
+      }
+    }, { threshold: 0.08 })
+    observer.observe(element)
+    return () => observer.disconnect()
+  }, [])
   const viewport = useRef<HTMLDivElement>(null)
   const drag = useRef<{
     id: number
@@ -190,100 +192,35 @@ export function Journey({ lang, children }: { lang: Language; children: ReactNod
   } as CSSProperties
 
   return (
-    <div className="nv-motion-root" ref={motion.root} data-motion="static">
+    <div className="nv-motion-root" data-motion="static">
       {children}
-      <section
-        className="nv-motion-map-track"
-        ref={motion.map}
-        aria-labelledby="explore-heading"
-      >
-        <span id="explore" className="nv-motion-map-anchor" tabIndex={-1} />
-        <div className="nv-motion-map-sticky">
-          <div className="nv-motion-map-street" aria-hidden="true" />
-          <div className="nv-motion-map-paper" aria-hidden="true" />
-          <div className="nv-motion-map-echo" aria-hidden="true">
-            {t("விருகம்பாக்கம்", "VIRUGAMBAKKAM")}
-          </div>
-          <svg
-            ref={motion.route}
-            className="nv-motion-journey-route"
-            aria-hidden="true"
-            focusable="false"
-            fill="none"
-          >
-            <defs>
-              <path ref={motion.routePath} id={routeId} d="" pathLength="1" />
-              <mask
-                id={maskId}
-                maskUnits="userSpaceOnUse"
-                x="0"
-                y="0"
-                width="100%"
-                height="100%"
-              >
-                <rect x="0" y="0" width="100%" height="100%" fill="white" />
-                <g ref={motion.occluders} fill="black" />
-              </mask>
-            </defs>
-            <g mask={`url(#${maskId})`}>
-              <use href={`#${routeId}`} className="nv-motion-route-ground" />
-              <use href={`#${routeId}`} className="nv-motion-route-ink" />
-            </g>
-            <circle className="nv-motion-route-tip" r="5" />
-          </svg>
-          <div className="nv-motion-explore-controls">
-            <p className="nv-motion-overline">
-              {t("நம்ம விருகம்பாக்கம்", "NAMMA VIRUGAMBAKKAM")}
-            </p>
+      <section className="nv-explore" ref={section} aria-labelledby="explore-heading">
+        <span id="explore" className="nv-explore-anchor" tabIndex={-1} />
+        <div className="nv-explore-layout">
+          <div className="nv-explore-heading">
+            <p className="nv-explore-eyebrow">{t("நம்ம விருகம்பாக்கம்", "NAMMA VIRUGAMBAKKAM")}</p>
             <h2 id="explore-heading">
               {t("ஒவ்வொரு தெருவும்.", "Every street.")}
-              <br />
               <span>{t("ஒரு புதிய உறவு.", "A shared connection.")}</span>
             </h2>
-            <span className="nv-motion-yellow-rule" />
-            <p className="nv-motion-explore-intro">
-              {t(
-                "வரைபடத்தில் ஒரு பகுதியைத் தேர்ந்தெடுங்கள். நம் தொகுதியுடன் இணைந்திருங்கள்.",
-                "Choose a place on the map. Stay connected with your constituency.",
-              )}
-            </p>
-            <label className="nv-motion-area-select" htmlFor="explore-area">
-              <span>{t("பகுதியைத் தேர்ந்தெடுங்கள்", "Choose your area")}</span>
-              <select
-                id="explore-area"
-                aria-label={t("பகுதியைத் தேர்ந்தெடுங்கள்", "Choose your area")}
-                value={zoneId}
-                onChange={(event) => chooseZone(event.target.value as ZoneId)}
-              >
-                {zones.map((item) => (
-                  <option key={item.id} value={item.id}>
-                    {item.name[lang]}
-                  </option>
-                ))}
-              </select>
-              <ChevronDown size={17} />
-            </label>
-            <fieldset className="nv-motion-map-categories">
-              <legend className="nv-motion-visually-hidden">
-                {t("வரைபடத் தகவல் வகை", "Map information category")}
-              </legend>
-              {categories.map((item) => (
-                <button
-                  type="button"
-                  key={item.id}
-                  aria-pressed={categoryId === item.id}
-                  onClick={() => setCategoryId(item.id)}
-                >
-                  <item.icon size={20} />
-                  <span>{item.label[lang]}</span>
-                  <ArrowRight className="nv-motion-category-arrow" size={17} />
-                </button>
-              ))}
-            </fieldset>
+            <p className="nv-explore-intro">{t(
+              "உங்கள் பகுதியைத் தேர்ந்தெடுங்கள். நம் தொகுதியுடன் இணைந்திருங்கள்.",
+              "Choose your area. Stay connected with your constituency.",
+            )}</p>
           </div>
-          <div className="nv-motion-map-composition">
+          <div className="nv-explore-panorama" aria-hidden="true">
+            <img src={asset("/assets/images/virugambakkam-streetscape-v2.opt.webp")} width={1400} height={470} loading="lazy" decoding="async" alt="" />
+          </div>
+          <label className="nv-explore-select" htmlFor="explore-area">
+            <span>{t("உங்கள் பகுதி", "Your area")}</span>
+            <select id="explore-area" value={zoneId} onChange={event => chooseZone(event.target.value as ZoneId)}>
+              {zones.map(item => <option key={item.id} value={item.id}>{item.name[lang]}</option>)}
+            </select>
+            <ChevronDown size={20} aria-hidden="true" />
+          </label>
+          <figure className="nv-explore-map">
             <div
-              className={`nv-motion-map-viewport${dragging ? " is-dragging" : ""}${view.zoom > 1 ? " is-zoomed" : ""}`}
+              className={`nv-explore-viewport${dragging ? " is-dragging" : ""}${view.zoom > 1 ? " is-zoomed" : ""}`}
               ref={viewport}
               role="group"
               aria-label={t(
@@ -299,144 +236,46 @@ export function Journey({ lang, children }: { lang: Language; children: ReactNod
               onLostPointerCapture={endDrag}
               style={cssView}
             >
-              <div className="nv-motion-map-depth">
-                <div className="nv-motion-map-surface">
-                  <img
-                    className="nv-motion-map-artwork"
-                    src={asset("/assets/images/virugambakkam-map-v2.opt.webp")}
-                    alt=""
-                    width={1126}
-                    height={1408}
-                    loading="lazy"
-                    fetchPriority="low"
-                    decoding="async"
-                    draggable={false}
-                  />
-                  {zones.map((item, index) => (
-                    <button
-                      className={`nv-motion-map-pin${zoneId === item.id ? " is-selected" : ""}`}
-                      key={item.id}
-                      type="button"
-                      aria-label={`${item.name[lang]} — ${t("பகுதியைத் தேர்ந்தெடுங்கள்", "select map area")}`}
-                      aria-pressed={zoneId === item.id}
-                      onClick={() => chooseZone(item.id)}
-                      style={{ left: `${item.x}%`, top: `${item.y}%` }}
-                    >
-                      <span className="nv-motion-pin-halo" />
-                      <span className="nv-motion-pin-drop">
-                        <span>{index + 1}</span>
-                      </span>
-                      <span className="nv-motion-pin-label">
-                        {item.name[lang]}
-                      </span>
-                    </button>
-                  ))}
-                </div>
+              <div className="nv-explore-map-surface">
+                <img src={asset("/assets/images/virugambakkam-map-v2.opt.webp")} alt="" width={1126} height={1408} loading="lazy" decoding="async" draggable={false} />
+                {zones.map(item => (
+                  <button
+                    className={`nv-explore-pin${zoneId === item.id ? " is-selected" : ""}`}
+                    key={item.id} type="button"
+                    aria-label={`${item.name[lang]} — ${t("பகுதியைத் தேர்ந்தெடுங்கள்", "select map area")}`}
+                    aria-pressed={zoneId === item.id}
+                    onClick={() => chooseZone(item.id)}
+                    style={{ left: `${item.x}%`, top: `${item.y}%` }}
+                  >
+                    <span className="nv-explore-pin-halo" />
+                    <span className="nv-explore-pin-drop"><span /></span>
+                    <span className="sr-only">{item.name[lang]}</span>
+                  </button>
+                ))}
               </div>
             </div>
-            <div className="nv-motion-map-tools">
-              <div
-                className="nv-motion-compass"
-                aria-label={t("வடக்கு", "North")}
-              >
-                <span>N</span>
-                <span className="nv-motion-compass-arrow" />
-                <span>S</span>
-              </div>
-              <div className="nv-motion-zoom-controls">
-                <button
-                  type="button"
-                  aria-label={t("வரைபடத்தைப் பெரிதாக்கு", "Zoom in on map")}
-                  disabled={view.zoom >= 1.6}
-                  onClick={() => changeZoom(0.2)}
-                >
-                  <Plus size={21} />
-                </button>
-                <button
-                  type="button"
-                  aria-label={t("வரைபடத்தைச் சிறிதாக்கு", "Zoom out of map")}
-                  disabled={view.zoom <= 1}
-                  onClick={() => changeZoom(-0.2)}
-                >
-                  <Minus size={21} />
-                </button>
-                <button
-                  type="button"
-                  aria-label={t("முழு வரைபடத்தைக் காண்க", "Reset map view")}
-                  disabled={view.zoom === 1 && view.x === 0 && view.y === 0}
-                  onClick={() => setView(initialView)}
-                >
-                  <LocateFixed size={20} />
-                </button>
-              </div>
-              <span className="nv-motion-zoom-level" aria-live="polite">
-                {Math.round(view.zoom * 100)}%
-              </span>
+            <div className="nv-explore-tools" aria-label={t("வரைபடக் கட்டுப்பாடுகள்", "Map controls")}>
+              <button type="button" aria-label={t("வரைபடத்தைப் பெரிதாக்கு", "Zoom in on map")} disabled={view.zoom >= 1.6} onClick={() => changeZoom(0.2)}><Plus size={21} /></button>
+              <button type="button" aria-label={t("வரைபடத்தைச் சிறிதாக்கு", "Zoom out of map")} disabled={view.zoom <= 1} onClick={() => changeZoom(-0.2)}><Minus size={21} /></button>
+              {view.zoom > 1 && <button type="button" aria-label={t("முழு வரைபடத்தைக் காண்க", "Reset map view")} onClick={() => setView(initialView)}><LocateFixed size={20} /></button>}
             </div>
-            <p className="nv-motion-pan-hint" aria-live="polite">
-              {view.zoom > 1 ? (
-                <>
-                  <Move size={14} />
-                  {t("இழுத்து நகர்த்துங்கள்", "Drag to explore")}
-                </>
-              ) : (
-                <>
-                  <MapPin size={14} />
-                  {t("ஒரு குறியீட்டைத் தேர்ந்தெடுங்கள்", "Select a map marker")}
-                </>
-              )}
-            </p>
-          </div>
-          <article
-            className="nv-motion-area-story"
-            aria-labelledby="area-story-heading"
-          >
-            <div className="nv-motion-area-story-image">
-              <img
-                src={asset("/assets/images/virugambakkam-streetscape-v2.opt.webp")}
-                width={2164}
-                height={726}
-                loading="lazy"
-                alt={t(
-                  "விளக்கத்திற்கான உள்ளூர் தெருக்காட்சி",
-                  "Illustrative neighbourhood streetscape",
-                )}
-              />
-              <span>
-                <MapPin size={13} />
-                {zone.name[lang]}
-              </span>
-            </div>
-            <div
-              className="nv-motion-area-story-body"
-              aria-live="polite"
-              aria-atomic="true"
-            >
-              <span className="nv-motion-area-category">
-                {category.label[lang]}
-              </span>
+            <figcaption>{t("மாதிரி வரைபடம் · எல்லைகள் மற்றும் இடங்கள் உறுதிசெய்யப்படும்.", "Illustrative map · boundaries and locations to be verified.")}</figcaption>
+            {view.zoom > 1 && <p className="nv-explore-pan-hint"><Move size={14} />{t("இழுத்து நகர்த்துங்கள்", "Drag to explore")}</p>}
+          </figure>
+          <fieldset className="nv-explore-categories">
+            <legend className="sr-only">{t("வரைபடத் தகவல் வகை", "Map information category")}</legend>
+            {categories.map(item => (
+              <button type="button" key={item.id} aria-pressed={categoryId === item.id} aria-controls="explore-details" onClick={() => setCategoryId(item.id)}>{item.label[lang]}</button>
+            ))}
+          </fieldset>
+          <article id="explore-details" className="nv-explore-details" aria-labelledby="area-story-heading" aria-live="polite" aria-atomic="true">
+            <div key={`${zoneId}-${categoryId}`} className="nv-explore-details-content">
+              <p className="nv-explore-zone">{zone.name[lang]}</p>
               <h3 id="area-story-heading">{category.title[lang]}</h3>
-              <p>{category.description[lang]}</p>
-              <button
-                type="button"
-                className="nv-motion-area-link"
-                onClick={() => setDetailOpen(true)}
-              >
-                {t("பகுதியை அறியுங்கள்", "Explore area")}
-                <ArrowRight size={19} />
-              </button>
+              <p className="nv-explore-description">{category.description[lang]}</p>
+              <button type="button" className="nv-explore-area-link" onClick={() => setDetailOpen(true)}>{t("பகுதி விவரங்கள்", "Area details")}</button>
             </div>
           </article>
-          <p className="nv-motion-map-disclaimer">
-            {t(
-              "மாதிரி வரைபடம் · எல்லைகள் மற்றும் இடங்கள் உறுதிசெய்யப்படும்.",
-              "Illustrative map · boundaries and locations to be verified.",
-            )}
-          </p>
-          <div className="nv-motion-map-caption" aria-hidden="true">
-            <span>{t("ஒவ்வொரு தெருவும்.", "Every street.")}</span>
-            <strong>{t("நம்ம உறவு.", "A shared connection.")}</strong>
-          </div>
         </div>
       </section>
       <Dialog open={detailOpen} onClose={() => setDetailOpen(false)} title={zone.name[lang]}>
@@ -447,7 +286,6 @@ export function Journey({ lang, children }: { lang: Language; children: ReactNod
             )}
           </p>
           <p className="nv-area-dialog-category">
-            <category.icon size={19} />
             {category.label[lang]}
           </p>
           <p className="nv-body">{category.description[lang]}</p>

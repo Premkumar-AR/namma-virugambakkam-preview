@@ -1,0 +1,91 @@
+/* A readable map section in normal document flow. */
+.nv-explore { position: relative; z-index: 2; background: #fffcf7; scroll-margin-top: 24px; }
+.nv-explore-anchor { position: absolute; top: 0; left: 0; width: 1px; height: 1px; scroll-margin-top: 24px; }
+.nv-explore-layout { --explore-gutter: clamp(24px, 5vw, 80px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.03fr); grid-template-rows: auto max-content max-content max-content minmax(230px, 1fr); column-gap: clamp(32px, 4vw, 72px); row-gap: 24px; max-width: 1440px; margin-inline: auto; padding: 0 var(--explore-gutter) clamp(64px, 6vw, 96px); }
+.nv-explore-heading { grid-column: 1; grid-row: 2; padding-top: 12px; }
+.nv-explore-eyebrow { display: flex; align-items: center; gap: 20px; color: #a40720; font-size: 14px; font-weight: 700; line-height: 1.7; margin-bottom: 24px; }
+.nv-explore-eyebrow::after { content: ""; width: 64px; height: 3px; background: #f6d229; flex-shrink: 0; }
+.nv-explore h2 { font-size: clamp(28px, 2.8vw, 43px); font-weight: 800; line-height: 1.55; letter-spacing: -.045em; color: #151512; margin: 0 0 18px; }
+.nv-explore h2 span { display: block; color: #a40720; }
+.nv-explore-intro { color: #6c655b; font-size: 16px; line-height: 1.85; max-width: 38ch; }
+.nv-explore-panorama { grid-column: 1 / -1; grid-row: 1; height: clamp(160px, 20vw, 240px); margin-inline: calc(-1 * var(--explore-gutter)); overflow: hidden; }
+.nv-explore-panorama img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 60%; mask-image: linear-gradient(#000 75%, transparent); }
+.nv-explore-select { grid-column: 1; grid-row: 3; position: relative; display: block; align-self: end; }
+.nv-explore-select > span { display: block; font-size: 15px; font-weight: 650; color: #272722; margin-bottom: 10px; }
+.nv-explore-select select { appearance: none; width: 100%; min-height: 54px; padding: 12px 46px 12px 16px; color: #151512; background: #fffefb; border: 1px solid #aaa197; border-radius: 12px; font: inherit; font-size: 16px; line-height: 1.65; cursor: pointer; }
+.nv-explore-select > svg { position: absolute; right: 16px; bottom: 17px; pointer-events: none; }
+.nv-explore-map { grid-column: 2; grid-row: 2 / 6; position: relative; min-width: 0; align-self: start; margin: 0; }
+.nv-explore-viewport { position: relative; width: 100%; aspect-ratio: 1126 / 1408; overflow: hidden; border-radius: 16px; touch-action: pan-y pinch-zoom; }
+.nv-explore-viewport.is-zoomed { cursor: grab; touch-action: none; }
+.nv-explore-viewport.is-dragging { cursor: grabbing; }
+.nv-explore-map-surface { position: relative; width: 100%; height: 100%; transform: translate(var(--map-pan-x), var(--map-pan-y)) scale(var(--map-zoom)); transform-origin: center; transition: transform .3s ease; }
+.is-dragging .nv-explore-map-surface { transition: none; }
+.nv-explore-map-surface > img { display: block; width: 100%; height: 100%; user-select: none; pointer-events: none; }
+.nv-explore-pin { position: absolute; transform: translate(-50%, -75%); display: grid; place-items: center; width: 44px; height: 48px; background: none; border: 0; padding: 0; cursor: pointer; isolation: isolate; }
+.nv-explore-pin-halo { position: absolute; width: 54px; height: 54px; border: 1px solid #e3b924; background: #f6d22930; border-radius: 50%; opacity: 0; transform: scale(.6); transition: opacity .25s, transform .25s; z-index: -1; }
+.nv-explore-pin-drop { display: grid; place-items: center; width: 27px; height: 27px; background: #a40720; border: 2px solid #fff8df; border-radius: 50% 50% 50% 2px; transform: rotate(-45deg); box-shadow: 0 2px 5px #70102030; transition: background .2s, transform .25s; }
+.nv-explore-pin-drop > span { width: 10px; height: 10px; background: #f6d229; border-radius: 50%; }
+.nv-explore-pin.is-selected .nv-explore-pin-halo { opacity: 1; transform: scale(1); }
+.nv-explore-pin.is-selected .nv-explore-pin-drop, .nv-explore-pin:hover .nv-explore-pin-drop { transform: translateY(-2px) rotate(-45deg) scale(1.08); }
+.nv-explore-tools { position: absolute; right: 0; bottom: 70px; display: flex; flex-direction: column; background: #fffefb; border: 1px solid #b9afa2; border-radius: 13px; overflow: hidden; }
+.nv-explore-tools button { display: grid; place-items: center; min-width: 44px; min-height: 44px; padding: 0; border: 0; background: transparent; color: #302a24; cursor: pointer; }
+.nv-explore-tools button + button { border-top: 1px solid #e3dbcf; }
+.nv-explore-tools button:disabled { opacity: .4; cursor: default; }
+.nv-explore-map figcaption { color: #756e64; font-size: 12px; line-height: 1.7; text-align: right; margin-top: 12px; }
+.nv-explore-pan-hint { display: flex; align-items: center; justify-content: flex-end; gap: 6px; color: #756e64; font-size: 12px; line-height: 1.7; margin-top: 8px; }
+.nv-explore-categories { grid-column: 1; grid-row: 4; display: flex; gap: clamp(12px, 2vw, 32px); justify-content: space-between; border: 0; border-bottom: 1px solid #d8cfc2; padding: 0; margin: 0; min-width: 0; align-self: start; }
+.nv-explore-categories button { position: relative; border: 0; background: none; padding: 12px 2px 16px; color: #6c655b; font: inherit; font-size: 14px; line-height: 1.8; font-weight: 500; cursor: pointer; white-space: nowrap; transition: color .2s; }
+.nv-explore-categories button::after { content: ""; height: 3px; position: absolute; bottom: -1px; inset-inline: 0; background: #a40720; transform: scaleX(0); transition: transform .2s; }
+.nv-explore-categories button[aria-pressed="true"] { color: #a40720; font-weight: 700; }
+.nv-explore-categories button[aria-pressed="true"]::after { transform: scaleX(1); }
+.nv-explore-details { grid-column: 1; grid-row: 5; min-width: 0; min-height: 230px; align-self: start; }
+.nv-explore-zone { font-size: 14px; font-weight: 700; color: #a40720; line-height: 1.7; margin: 0 0 8px; }
+.nv-explore-details h3 { font-size: clamp(20px, 1.7vw, 26px); color: #151512; font-weight: 750; letter-spacing: -.035em; line-height: 1.65; margin: 0 0 8px; }
+.nv-explore-description { font-size: 16px; line-height: 1.85; color: #6c655b; margin: 0; }
+.nv-explore-area-link { display: inline-block; background: none; color: #a40720; border: 0; padding: 14px 0 8px; min-height: 44px; font: inherit; font-size: 16px; text-decoration: underline; text-underline-offset: 5px; cursor: pointer; }
+.nv-explore :is(button, select, [tabindex="0"]):focus-visible { outline: 3px solid #a40720; outline-offset: 4px; }
+.nv-explore-details-content { animation: nv-explore-details-in .22s ease both; }
+.nv-explore.has-entered .nv-explore-heading { animation: nv-explore-enter .6s ease both; }
+@keyframes nv-explore-enter { from { opacity: .6; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes nv-explore-details-in { from { opacity: .65; } to { opacity: 1; } }
+@media (min-width: 801px) {
+  /* Reuse the existing street seam without showing two street images. */
+  .nv-explore { margin-top: -20svh; }
+  .nv-explore-panorama { height: 20svh; min-height: 124px; }
+}
+@media (max-width: 1000px) and (min-width: 801px) {
+  .nv-explore-layout { column-gap: 24px; row-gap: 20px; }
+  .nv-explore-eyebrow { gap: 12px; font-size: 13px; }
+  .nv-explore-eyebrow::after { width: 36px; }
+  .nv-explore-categories { gap: 10px; }
+  .nv-explore-categories button { font-size: 13px; }
+}
+@media (max-width: 800px) {
+  .nv-explore-layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; grid-auto-rows: auto; padding-top: 32px; row-gap: 24px; --explore-gutter: clamp(22px, 6vw, 48px); }
+  .nv-explore-heading { grid-column: 1; grid-row: 1; padding-top: 0; }
+  .nv-explore-eyebrow { font-size: 13px; margin-bottom: 18px; gap: 16px; }
+  .nv-explore-eyebrow::after { width: 44px; }
+  .nv-explore h2 { font-size: clamp(27px, 6.7vw, 42px); line-height: 1.55; margin-bottom: 14px; }
+  .nv-explore-intro { font-size: 16px; max-width: 38ch; }
+  .nv-explore-panorama { grid-column: 1; grid-row: 2; margin-inline: calc(-1 * var(--explore-gutter) / 2); height: clamp(130px, 27vw, 210px); }
+  .nv-explore-panorama img { object-position: center 57%; }
+  .nv-explore-select { grid-column: 1; grid-row: 3; }
+  .nv-explore-map { grid-column: 1; grid-row: 4; width: min(100%, 520px); justify-self: center; }
+  .nv-explore-categories { grid-column: 1; grid-row: 5; gap: 12px; }
+  .nv-explore-categories button { font-size: 13px; }
+  .nv-explore-details { grid-column: 1; grid-row: 6; min-height: 220px; }
+  .nv-explore-details h3 { font-size: clamp(20px, 4.7vw, 26px); }
+  .nv-explore-map figcaption { text-align: center; }
+  .nv-explore-tools { bottom: 72px; }
+  .nv-explore.has-entered .nv-explore-heading { animation: none; }
+}
+@media (max-width: 360px) {
+  .nv-explore-categories { gap: 8px; }
+  .nv-explore-categories button { font-size: 12px; }
+  .nv-explore-eyebrow { font-size: 12px; }
+  .nv-explore-eyebrow::after { width: 32px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nv-explore *, .nv-explore *::after { animation: none !important; transition: none !important; }
+}
+@media print { .nv-explore { margin-top: 0; } .nv-explore-tools { display: none; } }
