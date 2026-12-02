@@ -1,0 +1,381 @@
+.nv-makkal-rhythm {
+  margin-block: 0;
+  padding-block: clamp(64px, 6.8vw, 108px);
+  border-radius: 44px;
+  background: #a40720;
+  color: #fffcf7;
+  scroll-margin-top: 100px;
+}
+.nv-makkal-rhythm .nv-makkal-rhythm__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.06fr);
+  gap: clamp(40px, 6vw, 100px);
+  align-items: start;
+}
+.nv-makkal-rhythm .nv-makkal-rhythm__copy {
+  padding-top: 24px;
+  min-width: 0;
+}
+.nv-makkal-rhythm .nv-makkal-rhythm__eyebrow {
+  color: #f6d229;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.8;
+  margin: 0;
+}
+.nv-makkal-rhythm .nv-makkal-rhythm__accent {
+  display: block;
+  width: 66px;
+  height: 5px;
+  background: #f6d229;
+  margin: 17px 0 28px;
+}
+.nv-makkal-rhythm #nv-makkal-heading {
+  margin: 0;
+  color: #fffcf7;
+  font-size: clamp(34px, 3.7vw, 56px);
+  line-height: 1.55;
+  font-weight: 850;
+  letter-spacing: -0.04em;
+}
+.nv-makkal-rhythm .nv-makkal-rhythm__intro {
+  max-width: 430px;
+  margin: 24px 0 0;
+  color: #fffcf7;
+  font-size: 19px;
+  line-height: 1.95;
+}
+.nv-makkal-rhythm .nv-makkal-rhythm__concerns {
+  display: grid;
+  gap: 27px;
+  list-style: none;
+  margin: 42px 0 46px;
+  padding: 0;
+}
+.nv-makkal-rhythm .nv-makkal-rhythm__concerns li {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  font-size: 21px;
+  font-weight: 750;
+  line-height: 1.8;
+}
+.nv-makkal-rhythm .nv-makkal-rhythm__concerns svg {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  stroke-width: 1.5;
+}
+.nv-makkal-rhythm .nv-makkal-rhythm__track {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  max-width: 100%;
+  min-height: 48px;
+  border: 0;
+  border-bottom: 1px solid #fffcf780;
+  padding: 10px 0;
+  background: transparent;
+  color: #fffcf7;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.8;
+  text-align: left;
+}
+.nv-makkal-rhythm .nv-makkal-rhythm__track svg {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  transition: transform 180ms ease;
+}
+.nv-makkal-rhythm .nv-makkal-rhythm__track:hover svg {
+  transform: translateX(4px);
+}
+.nv-makkal-rhythm .nv-makkal-rhythm__track:focus-visible {
+  outline: 3px solid #f6d229;
+  outline-offset: 6px;
+  border-radius: 3px;
+}
+.nv-makkal-rhythm .nv-makkal-rhythm__form {
+  min-width: 0;
+}
+.nv-makkal-rhythm .nv-form-panel {
+  position: relative;
+  margin: 0;
+  padding: clamp(26px, 2.6vw, 40px);
+  border: 0;
+  border-radius: 24px;
+  background: #fffcf7;
+  box-shadow: 0 18px 48px #50041126;
+  color: #111210;
+  gap: 22px;
+}
+.nv-makkal-rhythm .nv-form-panel > h3 {
+  margin: 0;
+  font-size: clamp(23px, 2vw, 29px);
+  line-height: 1.65;
+  font-weight: 850;
+  letter-spacing: -0.025em;
+}
+.nv-makkal-rhythm .nv-form-panel label {
+  font-size: 15px;
+  line-height: 1.8;
+  gap: 8px;
+}
+.nv-makkal-rhythm .nv-form-panel input:not([type="checkbox"], [type="file"]), .nv-makkal-rhythm .nv-form-panel select, .nv-makkal-rhythm .nv-form-panel textarea {
+  min-height: 49px;
+  padding: 11px 13px;
+  border: 1px solid #c8c1b6;
+  border-radius: 12px;
+  background: #fff;
+  color: #111210;
+  font-size: 16px;
+  line-height: 1.75;
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+}
+.nv-makkal-rhythm .nv-form-panel textarea {
+  min-height: 120px;
+}
+.nv-makkal-rhythm
+  .nv-form-panel
+  input:not([type="checkbox"], [type="file"]):focus, .nv-makkal-rhythm .nv-form-panel select:focus, .nv-makkal-rhythm .nv-form-panel textarea:focus {
+  border-color: #a40720;
+  box-shadow: 0 0 0 3px #a4072012;
+}
+.nv-makkal-rhythm .nv-form-panel .nv-button {
+  border-radius: 11px;
+  min-height: 53px;
+  padding: 13px 18px;
+  gap: 16px;
+  font-size: 15px;
+  line-height: 1.8;
+  transition:
+    background 180ms ease,
+    transform 180ms ease;
+}
+.nv-makkal-rhythm .nv-form-panel .nv-button > svg {
+  width: 21px;
+  height: 21px;
+  flex-shrink: 0;
+  transition: transform 180ms ease;
+}
+.nv-makkal-rhythm .nv-form-panel .nv-button:hover:not(:disabled) > svg {
+  transform: translateX(3px);
+}
+.nv-makkal-rhythm .nv-form-panel .nv-button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+.nv-makkal-rhythm .nv-form-panel .nv-file-label {
+  min-height: 40px;
+  max-width: 100%;
+  border-radius: 8px;
+  font-size: 13px !important;
+}
+.nv-makkal-rhythm .nv-form-panel .nv-privacy-note {
+  align-items: start;
+  justify-content: start;
+  font-size: 12px;
+  line-height: 1.8;
+}
+.nv-makkal-rhythm .nv-form-panel .nv-privacy-note svg {
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+.nv-makkal-rhythm .nv-complaint-progress {
+  position: relative;
+  padding-top: 4px;
+  margin: 0 0 2px;
+}
+.nv-makkal-rhythm .nv-complaint-progress__track {
+  position: absolute;
+  top: 12px;
+  left: 10px;
+  right: 10px;
+  height: 3px;
+  border-radius: 999px;
+  background: #dedbd6;
+}
+.nv-makkal-rhythm .nv-complaint-progress__fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #f6d229;
+  transition: width 300ms cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+.nv-makkal-rhythm .nv-complaint-progress ol {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.nv-makkal-rhythm .nv-complaint-progress li {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 10px;
+  max-width: 49%;
+  color: #777168;
+  font-size: 12px;
+  font-weight: 750;
+  line-height: 1.8;
+}
+.nv-makkal-rhythm .nv-complaint-progress li:last-child {
+  align-items: end;
+  text-align: right;
+}
+.nv-makkal-rhythm .nv-complaint-progress li[aria-current="step"],
+.nv-makkal-rhythm .nv-complaint-progress li[data-state="complete"] {
+  color: #a40720;
+}
+.nv-makkal-rhythm .nv-complaint-progress__dot {
+  display: grid;
+  place-items: center;
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+  background: #dedbd6;
+  border: 3px solid #fffcf7;
+  border-radius: 50%;
+}
+.nv-makkal-rhythm
+  .nv-complaint-progress
+  li[aria-current="step"]
+  .nv-complaint-progress__dot {
+  background: #f6d229;
+}
+.nv-makkal-rhythm
+  .nv-complaint-progress
+  li[data-state="complete"]
+  .nv-complaint-progress__dot {
+  background: #a40720;
+  color: #fffcf7;
+}
+.nv-makkal-rhythm .nv-complaint-progress__dot svg {
+  width: 11px;
+  height: 11px;
+  stroke-width: 3;
+}
+.nv-makkal-rhythm .nv-complaint-step {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+  animation: nv-makkal-step-in 230ms ease-out both;
+}
+@keyframes nv-makkal-step-in {
+  from {
+    opacity: 0.45;
+    transform: translateY(7px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (max-width: 1000px) {
+  .nv-makkal-rhythm .nv-makkal-rhythm__inner {
+    gap: 32px;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  }
+  .nv-makkal-rhythm #nv-makkal-heading {
+    font-size: 35px;
+  }
+  .nv-makkal-rhythm .nv-makkal-rhythm__intro {
+    font-size: 17px;
+  }
+  .nv-makkal-rhythm .nv-makkal-rhythm__concerns li {
+    font-size: 18px;
+  }
+  .nv-makkal-rhythm .nv-form-panel {
+    padding: 26px;
+  }
+}
+@media (max-width: 760px) {
+  .nv-makkal-rhythm {
+    padding-block: 50px;
+    border-radius: 28px;
+    scroll-margin-top: 82px;
+  }
+  .nv-makkal-rhythm .nv-makkal-rhythm__inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 34px;
+  }
+  .nv-makkal-rhythm .nv-makkal-rhythm__copy {
+    padding-top: 0;
+  }
+  .nv-makkal-rhythm .nv-makkal-rhythm__eyebrow {
+    font-size: 15px;
+  }
+  .nv-makkal-rhythm .nv-makkal-rhythm__accent {
+    margin-block: 13px 20px;
+    width: 54px;
+  }
+  .nv-makkal-rhythm #nv-makkal-heading {
+    font-size: clamp(29px, 6.6vw, 43px);
+    line-height: 1.6;
+  }
+  .nv-makkal-rhythm .nv-makkal-rhythm__intro {
+    margin-top: 18px;
+    font-size: 16px;
+  }
+  .nv-makkal-rhythm .nv-makkal-rhythm__concerns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px 28px;
+    margin-block: 26px 20px;
+  }
+  .nv-makkal-rhythm .nv-makkal-rhythm__concerns li {
+    font-size: 14px;
+    gap: 10px;
+  }
+  .nv-makkal-rhythm .nv-makkal-rhythm__concerns svg {
+    width: 29px;
+    height: 29px;
+  }
+  .nv-makkal-rhythm .nv-makkal-rhythm__track {
+    font-size: 14px;
+  }
+  .nv-makkal-rhythm .nv-form-panel {
+    padding: 25px 22px;
+    border-radius: 22px;
+    gap: 20px;
+  }
+  .nv-makkal-rhythm .nv-form-panel > h3 {
+    font-size: 23px;
+  }
+  .nv-makkal-rhythm .nv-form-panel .nv-button {
+    font-size: 14px;
+    padding-inline: 13px;
+    gap: 11px;
+  }
+}
+@media (max-width: 380px) {
+  .nv-makkal-rhythm .nv-form-panel {
+    padding: 23px 17px;
+  }
+  .nv-makkal-rhythm .nv-form-panel > h3 {
+    font-size: 21px;
+  }
+  .nv-makkal-rhythm .nv-form-panel .nv-button {
+    font-size: 12px;
+  }
+  .nv-makkal-rhythm .nv-form-panel .nv-privacy-note {
+    font-size: 11px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nv-makkal-rhythm *,
+  .nv-makkal-rhythm *::before,
+  .nv-makkal-rhythm *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

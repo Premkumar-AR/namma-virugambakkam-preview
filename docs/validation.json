@@ -1,0 +1,24 @@
+{
+  "pages": [
+    {
+      "route": "/",
+      "locale": "ta_IN",
+      "status": 200,
+      "prepaintGateInHead": true,
+      "canonicalAndAlternates": true,
+      "ogAndTwitter": true
+    },
+    {
+      "route": "/en/",
+      "locale": "en_IN",
+      "status": 200,
+      "prepaintGateInHead": true,
+      "canonicalAndAlternates": true,
+      "ogAndTwitter": true
+    }
+  ],
+  "publicMetadataAndIntroAssets": true,
+  "productionBuild": true,
+  "staticExportBuild": true,
+  "startupTests": 5
+}

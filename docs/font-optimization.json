@@ -1,0 +1,68 @@
+{
+  "beforeBytes": 2113712.0,
+  "afterBytes": 781648.0,
+  "files": [
+    {
+      "input": "assets/fonts/font-12.ttf",
+      "output": "assets/fonts/font-12.woff2",
+      "beforeBytes": 77724,
+      "afterBytes": 29804
+    },
+    {
+      "input": "assets/fonts/font-14.ttf",
+      "output": "assets/fonts/font-14.woff2",
+      "beforeBytes": 77860,
+      "afterBytes": 30804
+    },
+    {
+      "input": "assets/fonts/font-15.ttf",
+      "output": "assets/fonts/font-15.woff2",
+      "beforeBytes": 77756,
+      "afterBytes": 29920
+    },
+    {
+      "input": "assets/fonts/font-16.ttf",
+      "output": "assets/fonts/font-16.woff2",
+      "beforeBytes": 77864,
+      "afterBytes": 30804
+    },
+    {
+      "input": "assets/fonts/font-3.ttf",
+      "output": "assets/fonts/font-3.woff2",
+      "beforeBytes": 324820,
+      "afterBytes": 108436
+    },
+    {
+      "input": "assets/fonts/font-5.ttf",
+      "output": "assets/fonts/font-5.woff2",
+      "beforeBytes": 326048,
+      "afterBytes": 112088
+    },
+    {
+      "input": "assets/fonts/font-6.ttf",
+      "output": "assets/fonts/font-6.woff2",
+      "beforeBytes": 326468,
+      "afterBytes": 112192
+    },
+    {
+      "input": "assets/fonts/font-7.ttf",
+      "output": "assets/fonts/font-7.woff2",
+      "beforeBytes": 327324,
+      "afterBytes": 112428
+    },
+    {
+      "input": "assets/intro/tamil-regular.ttf",
+      "output": "assets/intro/tamil-regular.woff2",
+      "beforeBytes": 77724,
+      "afterBytes": 29804
+    },
+    {
+      "input": "assets/intro/tamil-serif.ttf",
+      "output": "assets/intro/tamil-serif.woff2",
+      "beforeBytes": 420124,
+      "afterBytes": 185368
+    }
+  ],
+  "glyphsAndMetricsPreserved": true,
+  "shippedWeightsOnly": true
+}

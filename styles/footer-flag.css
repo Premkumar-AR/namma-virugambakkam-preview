@@ -1,0 +1,69 @@
+.nv-footer-rhythm__inner { position: relative; }
+.nv-footer-rhythm .nv-footer-rhythm__brand { padding-right: 340px; }
+.footer-flag {
+  position: absolute;
+  top: -22px;
+  right: 0;
+  width: 320px;
+  aspect-ratio: 1.2;
+  isolation: isolate;
+}
+.footer-flag__canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: grab; touch-action: pan-y; }
+.footer-flag__canvas[data-grabbed="true"] { cursor: grabbing; }
+.footer-flag__still { position: absolute; width: 80%; height: auto; top: 18%; left: 10%; }
+.footer-flag.is-rendered .footer-flag__canvas { opacity: 1; }
+.footer-flag.is-rendered .footer-flag__still { visibility: hidden; }
+.footer-flag__pole {
+  position: absolute;
+  z-index: 1;
+  top: 14%;
+  bottom: 8px;
+  left: calc(10% - 3px);
+  width: 5px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #8b5a20, #ffe4a1 45%, #ad792d);
+  box-shadow: 3px 3px 6px #45000b55;
+  pointer-events: none;
+}
+.footer-flag__base {
+  position: absolute;
+  bottom: 0;
+  left: 10%;
+  width: 68px;
+  height: 14px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: linear-gradient(#b08042, #56351e 65%, #382116);
+  border-top: 1px solid #f2d49a;
+  box-shadow: 0 5px 1px #460713, 5px 10px 12px #38000a66;
+}
+.footer-flag__base::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 7px;
+  width: 25px;
+  height: 17px;
+  transform: translateX(-50%);
+  clip-path: polygon(36% 0, 64% 0, 90% 100%, 10% 100%);
+  background: linear-gradient(90deg, #765027, #e0b777 45%, #885c2c);
+}
+.footer-flag__canvas:focus-visible { outline: 2px solid #f6d229; outline-offset: 5px; border-radius: 8px; }
+.footer-flag__pole::before {
+  content: '';
+  position: absolute;
+  top: -7px;
+  left: -3px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 25%, #fff1bf, #b7802b 70%);
+}
+@media (max-width: 1050px) {
+  .nv-footer-rhythm .nv-footer-rhythm__brand { padding-right: 260px; }
+  .footer-flag { width: 250px; top: -10px; }
+}
+@media (max-width: 760px) {
+  .nv-footer-rhythm .nv-footer-rhythm__brand { padding-right: 0; }
+  .footer-flag { position: relative; width: 210px; margin: 18px 0 4px; top: auto; right: auto; }
+}

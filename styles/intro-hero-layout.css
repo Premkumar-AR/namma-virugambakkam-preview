@@ -1,0 +1,99 @@
+html.intro-running, html.intro-running body { height: 100%; overflow: hidden !important; overscroll-behavior: none; }
+html { scrollbar-gutter: auto; }
+#stage.stage { position: fixed; inset: 0; width: 100%; height: 100dvh; min-height: 0; z-index: 10000; background: transparent; overflow: hidden; }
+/* The portrait temporarily moves beyond its normal hero box during the reveal. */
+html.intro-running #site-content .nv-motion-hero-sticky { overflow: visible !important; }
+@media (max-width: 800px) {
+  .nv-motion-root .nv-motion-hero-track { height: auto !important; min-height: 100svh; }
+  .nv-motion-root .nv-motion-hero-sticky { position: relative; height: auto !important; min-height: 100svh; display: grid; grid-template-areas: "kicker" "title" "intro" "portrait" "signature" "report" "explore" "tracking"; grid-template-rows: none; gap: 12px; padding: 28px 6% 48px; }
+  .nv-motion-root .nv-motion-hero-copy { display: contents; }
+  .nv-motion-hero-kicker { grid-area: kicker; }
+  .nv-motion-hero-copy h1 { grid-area: title; }
+  .nv-motion-hero-intro { grid-area: intro; }
+  .nv-motion-root .nv-motion-hero-portrait-wrap { grid-area: portrait; height: auto; aspect-ratio: 4/3; width: calc(100% + 24px); }
+  .nv-motion-root .nv-motion-hero-sun { grid-area: portrait; height: 100%; width: 100%; max-height: none; }
+  .nv-motion-root .nv-motion-hero-enter { grid-area: explore; display: flex; align-items: center; justify-content: center; min-height: 54px; font-size: 14px; border: 1px solid #34302b; padding: 12px; margin: 0; }
+  .nv-motion-hero-street { display: none; }
+}
+/* A quieter first section, with one type scale and clear resident actions. */
+.nv-motion-root .nv-motion-hero-kicker {
+  font-size: 11px;
+  line-height: 1.65;
+  letter-spacing: .16em;
+  font-weight: 650;
+  margin-bottom: 20px;
+}
+.nv-motion-root .nv-motion-hero-copy h1 {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: .22em;
+  font-size: clamp(44px, 4.7vw, 80px);
+  font-weight: 800;
+  line-height: 1.28;
+  letter-spacing: -.045em;
+  margin: 0 0 22px;
+}
+.nv-motion-root .nv-motion-hero-title-line { display: inline-block; padding: 0; margin: 0; overflow: visible; }
+.nv-motion-root .nv-motion-hero-copy h1:lang(en) { line-height: 1.08; }
+.nv-motion-root .nv-motion-hero-enter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  min-height: 50px;
+  padding: 12px 23px;
+  border: 1px solid #a40720;
+  border-radius: 8px;
+  background: #a40720;
+  color: #fffcf7;
+  font-size: 15px;
+  line-height: 1.7;
+  font-weight: 650;
+  transition: background .2s ease;
+}
+.nv-motion-root .nv-motion-hero-enter:hover { gap: 0; color: #fffcf7; background: #89051b; }
+.nv-motion-root .nv-motion-hero-intro {
+  font-size: clamp(16px, 1.15vw, 19px);
+  line-height: 1.85;
+  color: #625c55;
+  margin-bottom: 24px;
+}
+.nv-motion-root .nv-motion-hero-echo { opacity: .5; }
+@media (min-width: 801px) {
+  .nv-motion-root .nv-motion-hero-copy {
+    top: clamp(36px, 7.5svh, 80px);
+    left: 6%;
+    width: 48%;
+    max-width: 48%;
+  }
+  .nv-motion-root .nv-motion-hero-portrait-wrap {
+    top: clamp(24px, 4svh, 48px);
+    bottom: auto;
+    right: -1%;
+    width: 58%;
+    height: 79%;
+  }
+  .nv-motion-root .nv-motion-hero-sun { top: 4svh; }
+}
+@media (max-width: 800px) {
+  .nv-motion-root .nv-motion-hero-sticky {
+    grid-template-areas: "kicker" "title" "intro" "portrait" "welcome";
+    gap: 10px;
+    padding-top: 22px;
+    text-align: center;
+  }
+  .nv-motion-root .nv-motion-hero-kicker { font-size: 10px; letter-spacing: .1em; margin-bottom: 4px; }
+  .nv-motion-root .nv-motion-hero-copy h1 { justify-content: center; font-size: clamp(32px, 8.7vw, 44px); line-height: 1.28; margin-bottom: 4px; }
+  .nv-motion-root .nv-motion-hero-enter { grid-area: welcome; min-height: 52px; width: 100%; margin: 0; font-size: 15px; padding: 12px 20px; }
+  .nv-motion-root .nv-motion-hero-intro { font-size: 15px; line-height: 1.8; margin-bottom: 4px; }
+  .nv-motion-root .nv-motion-hero-portrait-wrap { margin-block: 2px 8px; }
+}
+@media (min-width: 801px) and (max-height: 700px) {
+  .nv-motion-root .nv-motion-hero-copy { top: 28px; }
+  .nv-motion-root .nv-motion-hero-kicker { margin-bottom: 12px; }
+  .nv-motion-root .nv-motion-hero-copy h1 { font-size: clamp(42px, 4.3vw, 68px); margin-bottom: 14px; }
+  .nv-motion-root .nv-motion-hero-intro { margin-bottom: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nv-motion-root .nv-motion-hero-enter { transition: none; }
+}
