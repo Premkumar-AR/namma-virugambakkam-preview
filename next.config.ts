@@ -8,6 +8,7 @@ const exporting = process.env.STATIC_EXPORT === "true"
 
 const nextConfig: NextConfig = {
   basePath,
+  distDir: exporting ? ".next-export" : ".next",
   poweredByHeader: false,
   reactStrictMode: true,
   turbopack: { root: process.cwd() },
