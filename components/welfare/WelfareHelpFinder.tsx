@@ -1,38 +1,17 @@
 "use client"
 
 import { asset } from "@/lib/assets"
-import {
-  ArrowRight,
-  ArrowUpRight,
-  BookOpen,
-  Check,
-  FileText,
-  Info,
-  Route,
-  Sparkles,
-  UserRoundCheck,
-} from "lucide-react"
-import {
-  type CSSProperties,
-  type KeyboardEvent,
-  useId,
-  useRef,
-  useState,
-} from "react"
+import { BriefcaseBusiness, CirclePlus, GraduationCap, UserRound } from "lucide-react"
+import { type KeyboardEvent, useId, useRef, useState } from "react"
+import { Dialog } from "@/components/ui/Dialog"
 import { type Bilingual, type Language, text } from "@/lib/content"
 
-type WelfareHelpFinderProps = {
-  lang: Language
-}
-
-const welfare = [
-  { id: "women", label: text("மகளிர் நலன்", "Women & families") },
-  { id: "education", label: text("கல்வி & இளைஞர் நலன்", "Education & youth") },
-  { id: "health", label: text("மருத்துவம் & சமூக நலன்", "Health & social welfare") },
-  { id: "livelihood", label: text("வாழ்வாதார உதவிகள்", "Livelihood support") },
+const categories = [
+  { id: "women", icon: UserRound, label: text("மகளிர் நலன்", "Women & families") },
+  { id: "education", icon: GraduationCap, label: text("கல்வி & இளைஞர் நலன்", "Education & youth") },
+  { id: "health", icon: CirclePlus, label: text("மருத்துவம் & சமூக நலன்", "Health & social welfare") },
+  { id: "livelihood", icon: BriefcaseBusiness, label: text("வாழ்வாதார உதவிகள்", "Livelihood support") },
 ] as const
-
-const openPreview = () => document.querySelector<HTMLDialogElement>("#service-preview")?.showModal()
 
 type Guidance = {
   title: Bilingual
@@ -130,13 +109,6 @@ const guidance: Record<string, Guidance> = {
   },
 }
 
-const illustrationViews = [
-  "20 105 445 500",
-  "465 105 575 500",
-  "1040 105 540 500",
-  "1580 105 592 500",
-]
-
 const illustrationCrops = [
   { x: 20, y: 105, width: 445, height: 500 },
   { x: 465, y: 105, width: 575, height: 500 },
@@ -144,216 +116,78 @@ const illustrationCrops = [
   { x: 1580, y: 105, width: 592, height: 500 },
 ]
 
-export function WelfareHelpFinder({
-  lang,
-}: WelfareHelpFinderProps) {
+export function WelfareHelpFinder({ lang }: { lang: Language }) {
   const [selectedIndex, setSelectedIndex] = useState(1)
+  const [detailOpen, setDetailOpen] = useState(false)
   const tabs = useRef<(HTMLButtonElement | null)[]>([])
   const instanceId = useId()
-  const headingId = `${instanceId}-heading`
-  const panelId = `${instanceId}-panel`
-  const selected = welfare[selectedIndex]
+  const selected = categories[selectedIndex]
   const content = guidance[selected.id]
-  const t = (ta: string, en: string) => (lang === "ta" ? ta : en)
-
-  function moveSelection(
-    event: KeyboardEvent<HTMLButtonElement>,
-    index: number,
-  ) {
+  const crop = illustrationCrops[selectedIndex]
+  const t = (ta: string, en: string) => lang === "ta" ? ta : en
+  const steps = [
+    { label: t("தகுதி", "Eligibility"), description: content.eligibility[lang] },
+    { label: t("ஆவணங்கள்", "Documents"), description: content.documents[lang] },
+    { label: t("அடுத்த படி", "Next step"), description: content.next[lang] },
+  ]
+  function moveSelection(event: KeyboardEvent<HTMLButtonElement>, index: number) {
     let next = index
-    switch (event.key) {
-      case "ArrowRight":
-      case "ArrowDown":
-        next = (index + 1) % welfare.length
-        break
-      case "ArrowLeft":
-      case "ArrowUp":
-        next = (index + welfare.length - 1) % welfare.length
-        break
-      case "Home":
-        next = 0
-        break
-      case "End":
-        next = welfare.length - 1
-        break
-      default:
-        return
-    }
+    if (event.key === "ArrowDown" || event.key === "ArrowRight") next = (index + 1) % categories.length
+    else if (event.key === "ArrowUp" || event.key === "ArrowLeft") next = (index + categories.length - 1) % categories.length
+    else if (event.key === "Home") next = 0
+    else if (event.key === "End") next = categories.length - 1
+    else return
     event.preventDefault()
     setSelectedIndex(next)
     tabs.current[next]?.focus()
   }
-
-  const steps = [
-    {
-      icon: UserRoundCheck,
-      title: t("யாருக்கான உதவி?", "Who is it for?"),
-      description: content.eligibility[lang],
-    },
-    {
-      icon: FileText,
-      title: t("என்ன ஆவணங்கள் தேவை?", "Which documents are needed?"),
-      description: content.documents[lang],
-    },
-    {
-      icon: Route,
-      title: t("அடுத்த படி என்ன?", "What is the next step?"),
-      description: content.next[lang],
-    },
-  ]
-
   return (
-    <section
-      className="nv-help nv-shell"
-      id="welfare-help-finder"
-      aria-labelledby={headingId}
-      data-active={selected.id}
-      style={{ "--help-selected": selectedIndex } as CSSProperties}
-    >
-      <div className="nv-help__header">
-        <div className="nv-help__heading">
-          <p className="nv-help__eyebrow">
-            {t("நலத்திட்ட வழிகாட்டி", "YOUR WELFARE GUIDE")}
-          </p>
-          <h3 className="nv-help__title" id={headingId}>
-            {t("உங்களுக்கு என்ன", "What support")}
-            <br />
-            <span>{t("உதவி தேவை?", "do you need?")}</span>
-          </h3>
-          <p className="nv-help__intro">
-            {t(
-              "உங்கள் தேவையைத் தேர்ந்தெடுங்கள். அடுத்த படியை அறிந்துகொள்ளுங்கள்.",
-              "Choose what you need. Find your next step.",
-            )}
-          </p>
-        </div>
-        <button className="nv-help__all" type="button" onClick={openPreview}>
-          {t("அனைத்து திட்டங்களும்", "All welfare information")}
-          <ArrowUpRight size={18} aria-hidden="true" />
-        </button>
-      </div>
-
-      <div
-        className="nv-help__choices"
-        role="tablist"
-        aria-label={t("உதவி வகையைத் தேர்ந்தெடுங்கள்", "Choose a type of support")}
-      >
-        {welfare.map((item, index) => (
-          <button
-            className="nv-help__choice"
-            key={item.id}
-            id={`${instanceId}-tab-${item.id}`}
-            type="button"
-            role="tab"
-            aria-selected={selectedIndex === index}
-            aria-controls={panelId}
-            tabIndex={selectedIndex === index ? 0 : -1}
-            data-selected={selectedIndex === index}
-            ref={(element) => {
-              tabs.current[index] = element
-            }}
-            onClick={() => setSelectedIndex(index)}
-            onKeyDown={(event) => moveSelection(event, index)}
-          >
-            <span className="nv-help__art" aria-hidden="true">
-              <span className="nv-help__spotlight" />
-              <svg
-                className="nv-help__illustration"
-                viewBox={illustrationViews[index]}
-                preserveAspectRatio="xMidYMax meet"
-                aria-hidden="true"
-                overflow="hidden"
-              >
-                <defs>
-                  <clipPath
-                    id={`${instanceId}-art-${index}`}
-                    clipPathUnits="userSpaceOnUse"
-                  >
-                    <rect {...illustrationCrops[index]} />
-                  </clipPath>
-                </defs>
-                <image
-                  href={asset("/assets/images/welfare-help-illustrations.opt.webp")}
-                  width={2172}
-                  height={724}
-                  preserveAspectRatio="none"
-                  clipPath={`url(#${instanceId}-art-${index})`}
-                />
-              </svg>
-              <span className="nv-help__check">
-                <Check size={22} strokeWidth={3} />
-              </span>
-            </span>
-            <span className="nv-help__label">{item.label[lang]}</span>
-          </button>
-        ))}
-      </div>
-
-      <svg
-        className="nv-help__connector"
-        viewBox="0 0 160 52"
-        aria-hidden="true"
-      >
-        <path d="M4 2C4 38 110 8 144 44" />
-        <path d="m134 39 11 7 3-12" />
-      </svg>
-
-      <div
-        className="nv-help__panel"
-        role="tabpanel"
-        id={panelId}
-        aria-labelledby={`${instanceId}-tab-${selected.id}`}
-        tabIndex={0}
-        aria-live="polite"
-        aria-atomic="true"
-      >
-        <div className="nv-help__panel-content" key={`${selected.id}-${lang}`}>
-          <div className="nv-help__summary">
-            <p className="nv-help__category">{selected.label[lang]}</p>
-            <h4 className="nv-help__panel-title">{content.title[lang]}</h4>
-            <p className="nv-help__description">{content.description[lang]}</p>
-            <button
-              className="nv-help__details"
-              type="button"
-              onClick={openPreview}
-            >
-              {t("திட்ட விவரங்கள்", "Explore this support")}
-              <ArrowRight size={20} aria-hidden="true" />
+    <div className="ed-welfare-inner nv-shell" id="welfare-help-finder">
+      <header className="ed-welfare-heading">
+        <p className="ed-welfare-eyebrow">{t("நலத்திட்ட வழிகாட்டி", "WELFARE GUIDE")}</p>
+        <h2 id="welfare-motion-title">{t("உங்களுக்கு என்ன உதவி தேவை?", "What support do you need?")}</h2>
+        <span className="ed-service-rule" aria-hidden="true" />
+      </header>
+      <div className="ed-welfare-layout">
+        <div className="ed-welfare-categories" role="tablist" aria-orientation="vertical" aria-label={t("உதவி வகையைத் தேர்ந்தெடுங்கள்", "Choose a type of support")}>
+          {categories.map((item, index) => (
+            <button type="button" role="tab" className="ed-welfare-category" key={item.id}
+              id={`${instanceId}-${item.id}-tab`} aria-selected={selectedIndex === index}
+              aria-controls={`${instanceId}-panel`} tabIndex={selectedIndex === index ? 0 : -1}
+              ref={element => { tabs.current[index] = element }} onClick={() => setSelectedIndex(index)}
+              onKeyDown={event => moveSelection(event, index)}>
+              <item.icon size={30} strokeWidth={1.6} aria-hidden="true" />
+              <span>{item.label[lang]}</span>
             </button>
-            <div className="nv-help__book" aria-hidden="true">
-              <BookOpen size={64} strokeWidth={1.3} />
-              <Sparkles size={26} strokeWidth={1.7} />
+          ))}
+        </div>
+        <div className="ed-welfare-panel" role="tabpanel" id={`${instanceId}-panel`} aria-labelledby={`${instanceId}-${selected.id}-tab`} tabIndex={0}>
+          <div className="ed-welfare-guide" key={`${selected.id}-${lang}`}>
+            <div className="ed-welfare-guide-heading">
+              <h3>{content.title[lang]}</h3>
+              {selected.id === "education" ? (
+                <img className="ed-welfare-illustration ed-welfare-books" src={asset("/assets/images/welfare-education-books.opt.webp")} width={480} height={320} loading="lazy" decoding="async" alt="" />
+              ) : (
+              <svg className="ed-welfare-illustration" viewBox={`${crop.x} ${crop.y} ${crop.width} ${crop.height}`} preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+                <defs><clipPath id={`${instanceId}-art`} clipPathUnits="userSpaceOnUse"><rect {...crop} /></clipPath></defs>
+                <image href={asset("/assets/images/welfare-help-illustrations.opt.webp")} width={2172} height={724} preserveAspectRatio="none" clipPath={`url(#${instanceId}-art)`} />
+              </svg>
+              )}
             </div>
-          </div>
-          <div className="nv-help__steps">
-            {steps.map((step) => (
-              <div className="nv-help__step" key={step.title}>
-                <step.icon
-                  className="nv-help__step-icon"
-                  size={34}
-                  strokeWidth={1.5}
-                  aria-hidden="true"
-                />
-                <div className="nv-help__step-copy">
-                  <strong className="nv-help__step-title">{step.title}</strong>
-                  <p className="nv-help__step-description">
-                    {step.description}
-                  </p>
-                </div>
-              </div>
-            ))}
+            <dl className="ed-welfare-steps">
+              {steps.map(step => <div key={step.label}><dt>{step.label}</dt><dd>{step.description}</dd></div>)}
+            </dl>
+            <button type="button" className="ed-service-button" onClick={() => setDetailOpen(true)}>{t("வழிகாட்டுதலைக் காண்க", "View guidance")}</button>
           </div>
         </div>
       </div>
-      <p className="nv-help__note">
-        <Info size={15} aria-hidden="true" />
-        <span>
-          {t(
-            "முன்னோட்டம் · திட்ட விவரங்கள் அதிகாரப்பூர்வ ஆதாரங்களுடன் உறுதிசெய்யப்படும்.",
-            "Preview · Scheme details will be confirmed with official sources.",
-          )}
-        </span>
-      </p>
-    </section>
+      <p className="ed-welfare-note">{t("திட்ட விவரங்கள் அதிகாரப்பூர்வ ஆதாரங்களுடன் உறுதிசெய்யப்படும்.", "Scheme details will be confirmed with official sources.")}</p>
+      <Dialog open={detailOpen} onClose={() => setDetailOpen(false)} title={selected.label[lang]}>
+        <h3 className="ed-welfare-dialog-title">{content.title[lang]}</h3>
+        <p className="nv-body">{content.description[lang]}</p>
+        <dl className="ed-welfare-dialog-steps">{steps.map(step => <div key={step.label}><dt>{step.label}</dt><dd>{step.description}</dd></div>)}</dl>
+        <p className="nv-notice">{t("ஒவ்வொரு திட்டத்திற்கும் தகுதி மற்றும் ஆவணத் தேவைகள் மாறும். அதிகாரப்பூர்வ விவரங்கள் உறுதிசெய்யப்பட்ட பிறகு திட்ட வாரியான வழிகாட்டுதல் சேர்க்கப்படும்.", "Eligibility and document requirements vary by scheme. Scheme-specific guidance will be added after the official details are verified.")}</p>
+      </Dialog>
+    </div>
   )
 }

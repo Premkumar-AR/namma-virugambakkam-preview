@@ -1,0 +1,7 @@
+/* Shared editorial scale for the approved desktop and mobile composition. */
+.constituency-site { --ed-gutter: clamp(22px, 5vw, 80px); --ed-width: 1280px; --ed-rule: #a4072050; }
+.constituency-site .nv-shell { width: calc(100% - 2 * var(--ed-gutter, 5vw)); max-width: var(--ed-width, 1280px); }
+.constituency-site :is(button, a, select, input, textarea) { -webkit-tap-highlight-color: transparent; }
+.constituency-site :is(h2, h3) { text-wrap: balance; }
+.constituency-site button:disabled { cursor: default; }
+@media (max-width: 800px) { .constituency-site .nv-shell { width: calc(100% - 2 * var(--ed-gutter, 22px)); } }

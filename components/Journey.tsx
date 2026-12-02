@@ -224,21 +224,13 @@ export function Journey({ lang, children }: { lang: Language; children: ReactNod
         <span id="explore" className="nv-explore-anchor" tabIndex={-1} />
         <div className="nv-explore-layout">
           <div className="nv-explore-heading nv-explore-reveal">
-            <p className="nv-explore-eyebrow">{t("நம்ம விருகம்பாக்கம்", "NAMMA VIRUGAMBAKKAM")}</p>
-            <h2 id="explore-heading">
-              {t("ஒவ்வொரு தெருவும்.", "Every street.")}
-              <span>{t("ஒரு புதிய உறவு.", "A shared connection.")}</span>
-            </h2>
-            <p className="nv-explore-intro">{t(
-              "உங்கள் பகுதியைத் தேர்ந்தெடுங்கள். நம் தொகுதியுடன் இணைந்திருங்கள்.",
-              "Choose your area. Stay connected with your constituency.",
-            )}</p>
+            <h2 id="explore-heading">{t("நம்ம பகுதியை அறியுங்கள்.", "Get to know our neighbourhood.")}</h2>
           </div>
           <div className="nv-explore-panorama nv-explore-reveal" aria-hidden="true">
             <img src={asset("/assets/images/virugambakkam-streetscape-v2.opt.webp")} width={1400} height={470} loading="lazy" decoding="async" alt="" />
           </div>
           <label className="nv-explore-select nv-explore-reveal" htmlFor="explore-area">
-            <span>{t("உங்கள் பகுதி", "Your area")}</span>
+            <span className="sr-only">{t("உங்கள் பகுதி", "Your area")}</span>
             <select id="explore-area" value={zoneId} onChange={event => chooseZone(event.target.value as ZoneId)}>
               {zones.map(item => <option key={item.id} value={item.id}>{item.name[lang]}</option>)}
             </select>
@@ -285,7 +277,7 @@ export function Journey({ lang, children }: { lang: Language; children: ReactNod
               <button type="button" aria-label={t("வரைபடத்தைச் சிறிதாக்கு", "Zoom out of map")} disabled={view.zoom <= 1} onClick={() => changeZoom(-0.2)}><Minus size={21} /></button>
               {view.zoom > 1 && <button type="button" aria-label={t("முழு வரைபடத்தைக் காண்க", "Reset map view")} onClick={() => setView(initialView)}><LocateFixed size={20} /></button>}
             </div>
-            <figcaption>{t("மாதிரி வரைபடம் · எல்லைகள் மற்றும் இடங்கள் உறுதிசெய்யப்படும்.", "Illustrative map · boundaries and locations to be verified.")}</figcaption>
+            <figcaption>{t("மாதிரி வரைபடம்", "Illustrative map")}</figcaption>
             {view.zoom > 1 && <p className="nv-explore-pan-hint"><Move size={14} />{t("இழுத்து நகர்த்துங்கள்", "Drag to explore")}</p>}
           </figure>
           <fieldset className="nv-explore-categories nv-explore-reveal">
@@ -297,7 +289,7 @@ export function Journey({ lang, children }: { lang: Language; children: ReactNod
           <article id="explore-details" className="nv-explore-details nv-explore-reveal" aria-labelledby="area-story-heading" aria-live="polite" aria-atomic="true">
             <div key={`${zoneId}-${categoryId}`} className="nv-explore-details-content">
               <p className="nv-explore-zone">{zone.name[lang]}</p>
-              <h3 id="area-story-heading">{category.title[lang]}</h3>
+              <h3 id="area-story-heading" className="sr-only">{category.title[lang]}</h3>
               <p className="nv-explore-description">{category.description[lang]}</p>
               <button type="button" className="nv-explore-area-link" onClick={() => setDetailOpen(true)}>{t("பகுதி விவரங்கள்", "Area details")}</button>
             </div>

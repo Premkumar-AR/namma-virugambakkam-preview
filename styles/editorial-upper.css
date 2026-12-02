@@ -1,0 +1,97 @@
+/* Editorial opening: static composition; the existing intro owns its transforms. */
+.nv-ed-header.nv-header { border-bottom: 0; background: #fffcf7; }
+.nv-ed-header .nv-header-inner { min-height: 88px; border-bottom: 1px solid #a40720; gap: 28px; }
+.nv-ed-header .nv-wordmark { font-size: clamp(21px, 2vw, 29px); letter-spacing: -.055em; padding-block: 4px 10px; }
+.nv-ed-header .nv-wordmark span { left: 0; right: auto; width: 48px; height: 4px; transform: none; }
+.nv-ed-header .nv-nav { margin-left: auto; gap: 0; }
+.nv-ed-header .nv-nav a { font-size: 14px; font-weight: 650; padding-inline: 22px; line-height: 1.5; }
+.nv-ed-header .nv-nav a + a { border-left: 1px solid #b6a89c; }
+.nv-ed-header .nv-header-controls { gap: 12px; }
+.nv-ed-header .nv-language { gap: 10px; align-items: center; padding: 0; font-size: 13px; }
+.nv-ed-header .nv-language > span { padding: 6px 8px; }
+.nv-ed-header .nv-language > .active { background: #a40720; color: #fffcf7; border-radius: 7px; }
+.nv-ed-header .nv-mobile-nav { border-bottom: 1px solid #a40720; }
+.nv-motion-root .nv-ed-hero.nv-motion-hero-track { height: auto; min-height: 0; background: #fffcf7; }
+.nv-motion-root .nv-ed-hero .nv-ed-hero-stage { position: relative; display: grid; grid-template-columns: .92fr 1.08fr; grid-template-areas: "copy portrait"; align-items: center; gap: 0; padding: 0; height: clamp(540px, 44vw, 720px); min-height: 0; border-bottom: 1px solid #a407206b; overflow: hidden; isolation: isolate; }
+.nv-motion-root .nv-ed-hero .nv-ed-hero-copy { position: relative; grid-area: copy; top: auto; left: auto; inset: auto; width: 100%; max-width: none; min-width: 0; z-index: 5; padding-block: 44px 56px; text-align: left; }
+.nv-motion-root .nv-ed-hero .nv-motion-hero-kicker { font-size: 17px; font-weight: 700; letter-spacing: -.02em; line-height: 1.7; margin-bottom: 22px; color: #151512; }
+.nv-motion-root .nv-ed-hero .nv-motion-hero-copy h1 { display: block; font-size: clamp(51px, 5.3vw, 82px); font-weight: 800; line-height: 1.22; letter-spacing: -.055em; margin: 0; }
+.nv-motion-root .nv-ed-hero .nv-motion-hero-title-line { display: block; white-space: nowrap; padding: 0; margin: 0; overflow: visible; }
+.nv-motion-root .nv-ed-hero .nv-motion-hero-title-line > span { display: block; }
+.nv-motion-root .nv-ed-hero .nv-ed-hero-rule { display: block; width: 92px; height: 6px; margin: 24px 0 22px; background: #f6d229; }
+.nv-motion-root .nv-ed-hero .nv-motion-hero-intro { font-size: 16px; line-height: 1.8; color: #302c27; max-width: 34ch; margin: 0 0 28px; }
+.nv-motion-root .nv-ed-hero .nv-motion-hero-enter { display: inline-flex; width: auto; min-height: 50px; padding: 12px 28px; margin: 0; border: 1px solid #a40720; border-radius: 9px; background: #a40720; color: #fffcf7; font-size: 16px; font-weight: 700; line-height: 1.7; text-decoration: none; }
+.nv-motion-root .nv-ed-hero .nv-motion-hero-enter:hover { background: #85051a; }
+.nv-motion-root .nv-ed-hero .nv-ed-hero-field { position: absolute; inset: 0 0 24px auto; width: 34%; height: auto; max-height: none; max-width: none; aspect-ratio: auto; border-radius: 0; background: #f6d229; z-index: 0; }
+.nv-motion-root .nv-ed-hero .nv-ed-hero-portrait { position: relative; grid-area: portrait; inset: auto; top: auto; right: auto; bottom: auto; width: 116%; max-width: none; height: 96%; min-height: 0; min-width: 0; align-self: end; justify-self: end; margin: 0; display: flex; align-items: flex-end; justify-content: flex-end; z-index: 3; }
+.nv-motion-root .nv-ed-hero .nv-motion-hero-portraits { display: block; width: 100%; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; object-position: center bottom; -webkit-mask-image: linear-gradient(#000 87%, #000b 94%, transparent 100%); mask-image: linear-gradient(#000 87%, #000b 94%, transparent 100%); }
+.nv-ed-intro-anchor { position: absolute; width: 1px; height: 1px; bottom: 0; left: 0; pointer-events: none; }
+.nv-ed-about { display: grid; grid-template-columns: minmax(0,.87fr) minmax(0,1.13fr); grid-template-areas: "heading photo" "copy photo"; column-gap: 7%; row-gap: 22px; padding-block: clamp(56px, 5.5vw, 88px); border-top: 1px solid #a4072059; border-bottom: 1px solid #a4072059; scroll-margin-top: 30px; }
+.nv-ed-about-heading { grid-area: heading; align-self: end; min-width: 0; }
+.nv-ed-eyebrow { font-size: 15px; font-weight: 700; line-height: 1.7; color: #a40720; margin-bottom: 16px !important; }
+.nv-ed-about h2 { font-size: clamp(31px, 3.05vw, 47px); line-height: 1.5; letter-spacing: -.055em; font-weight: 800; margin: 0; color: #151512; }
+.nv-ed-about h2 span { display: block; color: #a40720; }
+.nv-ed-section-rule { display: block; width: 76px; height: 5px; background: #f6d229; margin-top: 20px; }
+.nv-ed-about-figure { grid-area: photo; min-width: 0; margin: 0; align-self: center; }
+.nv-ed-about-photo { display: block; width: 100%; height: auto; aspect-ratio: 692 / 599; object-fit: cover; background: #eee4d6; }
+.nv-ed-about-figure figcaption { font-size: 12px; line-height: 1.6; color: #766d62; margin-top: 9px; }
+.nv-ed-about-copy { grid-area: copy; min-width: 0; align-self: start; }
+.nv-ed-about-copy h3 { font-size: clamp(21px, 2vw, 28px); line-height: 1.65; font-weight: 750; letter-spacing: -.035em; }
+.nv-ed-about-role { font-size: 15px; line-height: 1.85; margin-top: 7px !important; color: #514b42; }
+.nv-ed-about-intro { font-size: 16px; line-height: 1.95; margin-block: 22px 16px !important; max-width: 43ch; color: #635b51; }
+.nv-ed-about-link { display: inline-block; min-height: 44px; background: none; border: 0; padding: 8px 0; color: #a40720; text-align: left; font: inherit; font-size: 16px; font-weight: 700; text-decoration: underline; text-underline-offset: 6px; }
+@media (min-width: 1051px) { .nv-ed-header .nv-native-menu { display: none; } }
+@media (max-width: 1100px) and (min-width: 801px) {
+  .nv-ed-header .nv-nav a { padding-inline: 12px; font-size: 13px; }
+  .nv-motion-root .nv-ed-hero .nv-motion-hero-copy h1 { font-size: clamp(45px, 5.2vw, 59px); }
+  .nv-motion-root .nv-ed-hero .nv-ed-hero-stage { height: 550px; }
+  .nv-motion-root .nv-ed-hero .nv-ed-hero-portrait { width: 118%; height: 92%; }
+  .nv-motion-root .nv-ed-hero .nv-motion-hero-kicker { font-size: 16px; }
+  .nv-ed-about { column-gap: 5%; }
+}
+@media (max-width: 1050px) {
+  .nv-ed-header .nv-nav { display: none; }
+  .nv-ed-header .nv-header-inner { min-height: 78px; gap: 16px; }
+  .nv-ed-header .nv-native-menu { display: block; }
+  .nv-ed-header .nv-native-menu summary.nv-menu { display: grid; place-items: center; min-width: 44px; min-height: 44px; }
+}
+@media (max-width: 800px) {
+  .nv-ed-header .nv-header-inner { min-height: 76px; gap: 12px; }
+  .nv-ed-header .nv-wordmark { font-size: clamp(17px, 3.65vw, 24px); }
+  .nv-ed-header .nv-language { font-size: 12px; gap: 2px; }
+  .nv-ed-header .nv-language > span { padding: 5px 6px; }
+  .nv-ed-header .nv-header-controls { gap: 4px; }
+  .nv-ed-header .nv-menu { padding: 5px; }
+  .nv-motion-root .nv-ed-hero .nv-ed-hero-stage { display: grid; grid-template-columns: minmax(0,1fr); grid-template-rows: auto auto auto minmax(0,1fr) auto; grid-template-areas: "kicker" "title" "intro" "portrait" "welcome"; height: auto !important; min-height: 0; padding: 30px 0 28px; row-gap: 14px; overflow: hidden; text-align: center; }
+  .nv-motion-root .nv-ed-hero .nv-ed-hero-copy { display: contents; padding: 0; text-align: center; }
+  .nv-motion-root .nv-ed-hero .nv-motion-hero-kicker { grid-area: kicker; font-size: 17px; margin: 0; letter-spacing: -.02em; }
+  .nv-motion-root .nv-ed-hero .nv-motion-hero-copy h1 { grid-area: title; font-size: clamp(37px, 9vw, 62px); line-height: 1.27; margin: 0; text-align: center; }
+  .nv-motion-root .nv-ed-hero .nv-ed-hero-rule { display: none; }
+  .nv-motion-root .nv-ed-hero .nv-motion-hero-intro { grid-area: intro; max-width: 100%; font-size: 16px; font-weight: 500; margin: 0 0 4px; }
+  .nv-ed-hero-desktop-intro { display: none; }
+  .nv-motion-root .nv-ed-hero .nv-ed-hero-portrait { grid-area: portrait; position: relative; inset: auto; width: calc(100% + 10px); height: auto; aspect-ratio: 4 / 3; max-width: none; margin: 4px 0 0; align-self: end; justify-self: center; }
+  .nv-motion-root .nv-ed-hero .nv-motion-hero-portraits { width: 100%; height: auto; max-height: 100%; -webkit-mask-image: linear-gradient(#000 92%, transparent); mask-image: linear-gradient(#000 92%, transparent); }
+  .nv-motion-root .nv-ed-hero .nv-ed-hero-field { grid-area: portrait; position: relative; inset: auto; width: 51%; height: 100%; max-height: none; align-self: end; justify-self: end; aspect-ratio: auto; margin: 4px 0 0; }
+  .nv-motion-root .nv-ed-hero .nv-motion-hero-enter { grid-area: welcome; display: inline-flex; justify-self: center; width: auto; min-height: 50px; min-width: 172px; font-size: 16px; margin: 4px 0 0; padding: 11px 28px; }
+  .nv-ed-about { grid-template-columns: minmax(0,1fr); grid-template-areas: "heading" "photo" "copy"; gap: 24px; padding-block: 44px; }
+  .nv-ed-about h2 { font-size: clamp(30px, 7.7vw, 47px); line-height: 1.5; }
+  .nv-ed-eyebrow { font-size: 14px; margin-bottom: 10px !important; }
+  .nv-ed-section-rule { width: 70px; height: 4px; margin-top: 14px; }
+  .nv-ed-about-figure { width: 100%; }
+  .nv-ed-about-copy h3 { font-size: 24px; }
+  .nv-ed-about-role { font-size: 15px; }
+  .nv-ed-about-intro { font-size: 16px; margin-block: 17px 12px !important; max-width: none; }
+}
+@media (max-width: 390px) {
+  .nv-ed-header .nv-header-inner { gap: 6px; }
+  .nv-ed-header .nv-wordmark { font-size: 16px; }
+  .nv-ed-header .nv-header-controls { gap: 0; }
+  .nv-ed-header .nv-language { gap: 0; font-size: 11px; }
+  .nv-ed-header .nv-language > span { padding-inline: 4px; }
+  .nv-ed-header .nv-menu { min-width: 38px !important; }
+  .nv-motion-root .nv-ed-hero .nv-motion-hero-kicker { font-size: 16px; }
+  .nv-motion-root .nv-ed-hero .nv-motion-hero-copy h1 { font-size: clamp(32px, 8.9vw, 36px); }
+}
+@media (prefers-reduced-motion: reduce) { .nv-ed-header *, .nv-ed-about *, .nv-ed-hero * { transition: none; } }
+
+@media (max-width: 360px) { .nv-ed-header .nv-wordmark { font-size: 14px; } .nv-ed-header .nv-language > .active { display: none; } }

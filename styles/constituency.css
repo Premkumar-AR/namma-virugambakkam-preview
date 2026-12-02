@@ -219,90 +219,6 @@
   line-height: 1.95;
   color: var(--nv-muted);
 }
-.nv-about {
-  display: grid;
-  grid-template-columns: minmax(0, 0.98fr) minmax(0, 1.07fr);
-  gap: 0 5%;
-}
-.nv-about-photo {
-  position: relative;
-  margin: 0 0 16px 10px;
-}
-.nv-about-photo:before {
-  content: "";
-  position: absolute;
-  background: var(--nv-yellow);
-  left: -12px;
-  bottom: -12px;
-  width: 140px;
-  height: 135px;
-  z-index: 0;
-}
-.nv-photo {
-  position: relative;
-  background-repeat: no-repeat;
-  background-color: #e9e2d5;
-  overflow: hidden;
-  width: 100%;
-}
-.nv-photo-about {
-  aspect-ratio: 692 / 599;
-  background-image: var(--asset-about-approved-opt-webp);
-  background-size: 229.05% auto;
-  background-position: 5.49% 47.84%;
-}
-.nv-photo-caption {
-  font-size: 15px;
-  font-weight: 700;
-  margin-left: 10px !important;
-}
-.nv-about-copy {
-  padding-top: 21px;
-}
-.nv-about-copy h2 {
-  font-size: clamp(36px, 3.8vw, 57px);
-  line-height: 1.5;
-}
-.nv-about-copy .nv-yellow-rule {
-  margin-block: 18px 25px;
-}
-.nv-about-copy h3 {
-  font-size: 29px;
-  font-weight: 850;
-  letter-spacing: -0.7px;
-  line-height: 1.7;
-}
-.nv-mla-role {
-  font-size: 18px;
-  font-weight: 700;
-  line-height: 1.8;
-  color: var(--nv-red);
-  margin-block: 7px 22px !important;
-}
-.nv-about-copy .nv-body {
-  margin-bottom: 26px !important;
-}
-.nv-section-signoff {
-  grid-column: 1 / -1;
-  border-top: 2px solid var(--nv-ink);
-  margin-top: 42px;
-  padding-top: 20px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-}
-.nv-section-signoff strong {
-  font-size: 20px;
-  line-height: 1.8;
-  font-weight: 800;
-}
-.nv-section-signoff > span {
-  font-family: Inter, sans-serif;
-  font-size: 12px;
-  letter-spacing: 1.5px;
-  font-weight: 750;
-}
 .nv-form-panel {
   background: #fffefb;
   border: 1px solid #9e9990;
@@ -445,9 +361,6 @@
   border-color: #a40720;
   font-family: inherit;
 }
-.nv-dialog .nv-photo {
-  min-height: 160px;
-}
 .nv-notice {
   background: #f5eedf;
   border-left: 3px solid #f6d229;
@@ -462,9 +375,6 @@
 @media (min-width: 1600px) {
   .nv-section h2 {
     font-size: 51px;
-  }
-  .nv-about-copy h2 {
-    font-size: 65px;
   }
 }
 @media (max-width: 1250px) {
@@ -496,22 +406,7 @@
   .nv-section-marker {
     font-size: 19px;
   }
-  .nv-about-copy {
-    padding-top: 15px;
-  }
-  .nv-about-copy h2 {
-    font-size: 4.3vw;
-  }
-  .nv-about-copy h3 {
-    font-size: 24px;
-  }
-  .nv-mla-role {
-    font-size: 15px;
-  }
   .nv-body {
-    font-size: 15px;
-  }
-  .nv-about-copy .nv-body {
     font-size: 15px;
   }
   .nv-form-panel {
@@ -533,12 +428,6 @@
   }
   .nv-footer-grid > div:not(:first-child) > a {
     font-size: 14px;
-  }
-  .nv-section-signoff strong {
-    font-size: 17px;
-  }
-  .nv-section-signoff > span {
-    font-size: 10px;
   }
 }
 @media (max-width: 1000px) {
@@ -581,37 +470,9 @@
   .nv-mobile-nav > a:last-child {
     border: 0;
   }
-  .nv-about {
-    gap: 0 5%;
-  }
-  .nv-about-copy h2 {
-    font-size: 4.3vw;
-  }
-  .nv-about-copy h3 {
-    font-size: 21px;
-  }
-  .nv-mla-role {
-    font-size: 13px;
-    margin-bottom: 15px !important;
-  }
-  .nv-about-copy .nv-body {
-    font-size: 13px;
-  }
-  .nv-about-copy .nv-button {
-    font-size: 12px;
-  }
-  .nv-about-copy .nv-yellow-rule {
-    margin-block: 12px 17px;
-  }
   .nv-yellow-rule {
     height: 6px;
     width: 90px;
-  }
-  .nv-section-signoff {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
-    margin-top: 28px;
   }
   .nv-section h2 {
     font-size: 3.7vw;
@@ -681,69 +542,10 @@
     font-size: 16px;
     margin-bottom: 21px !important;
   }
-  .nv-about {
-    grid-template-columns: 1fr;
-    gap: 23px;
-  }
-  .nv-about-photo {
-    max-width: 100%;
-    margin-left: 8px;
-  }
-  .nv-photo-about {
-    aspect-ratio: 692 / 599;
-  }
-  .nv-about-photo:before {
-    width: 100px;
-    height: 100px;
-    left: -8px;
-    bottom: -8px;
-  }
-  .nv-photo-caption {
-    font-size: 12px;
-    margin-top: 12px !important;
-    margin-left: 8px !important;
-  }
-  .nv-about-copy {
-    padding-top: 0;
-  }
   .nv-section h2 {
     font-size: clamp(28px, 7.5vw, 40px);
     line-height: 1.65;
     letter-spacing: -0.9px;
-  }
-  .nv-about-copy h2 {
-    font-size: clamp(35px, 9vw, 48px);
-    line-height: 1.55;
-  }
-  .nv-about-copy h3 {
-    font-size: 24px;
-  }
-  .nv-about-copy .nv-yellow-rule {
-    margin: 13px 0 22px;
-  }
-  .nv-mla-role {
-    font-size: 15px;
-    margin: 8px 0 19px !important;
-  }
-  .nv-about-copy .nv-body {
-    font-size: 15px;
-    line-height: 2;
-  }
-  .nv-about-copy .nv-button {
-    font-size: 14px;
-    margin-top: 3px;
-  }
-  .nv-section-signoff {
-    margin-top: 3px;
-    padding-top: 19px;
-    gap: 10px;
-  }
-  .nv-section-signoff strong {
-    font-size: 16px;
-  }
-  .nv-section-signoff > span {
-    font-size: 9px;
-    letter-spacing: 1.1px;
   }
   .nv-form-panel {
     padding: 21px 18px;
@@ -851,15 +653,3 @@
 }
 
 /* Keep the About photograph and editable copy within the available width. */
-.nv-about > *, .nv-about-copy { min-width: 0; }
-.nv-about-copy .nv-button { max-width: 100%; white-space: normal; text-align: start; }
-.nv-about-copy h2, .nv-about-copy h3, .nv-about .nv-section-signoff > span { overflow-wrap: anywhere; }
-@media (max-width: 800px) {
-  .nv-about { grid-template-columns: minmax(0, 1fr); gap: 26px; }
-  .nv-about-photo { max-width: 560px; }
-  .nv-about-copy { padding-top: 0; }
-  .nv-about-copy h2 { font-size: clamp(30px, 7.5vw, 44px); line-height: 1.55; }
-  .nv-about-copy h3 { font-size: 24px; }
-  .nv-about-copy .nv-body, .nv-about-copy .nv-mla-role { font-size: 16px; }
-  .nv-about-copy .nv-button { font-size: 14px; }
-}

@@ -1,0 +1,36 @@
+{
+  "protectedIntroFiles": {
+    "public/intro/runtime.js": "55e5f60a4542ffae631726837f2b5356796ba39f1271c6ee5729540b5bbd369d",
+    "public/intro/start.js": "7dc1d77790497935cc471769ebb95234345bb18c3be03ef7158562b39362025e",
+    "public/intro/renderers/flag.js": "a852397c1228f14490d27c6a520e8220471ca3bd7344db9ae818826f77c75f98",
+    "public/intro/renderers/whistle.js": "929dd8a28492f5e40f945155e10de5507f069ae7d67e8649bde9baac4a47be38",
+    "public/intro/vendor/gsap.min.js": "ca7d6163d088cba657d68151e2140a3408263ae1d9ded6d3e39da7ec4c7f99da",
+    "components/Intro.tsx": "36ab14781b28323ec24ee86bb6a6eb8cb89a94a8164ccb26a7eb8700d3dd9cc8",
+    "lib/intro-startup.ts": "1d6d6559ab4dea7e70a2c4d6e8095bd5c3de5f086f63bed153626f6944c1b6fd",
+    "styles/intro-experience.css": "13441c53dbc4da3f9cd246e4a774dc9a7384ad3be761f90752655f6de1560b73"
+  },
+  "introUnchanged": true,
+  "assets": [
+    {
+      "file": "public/assets/images/about-portrait.opt.webp",
+      "bytes": 50392
+    },
+    {
+      "file": "public/assets/images/welfare-education-books.opt.webp",
+      "bytes": 23662
+    }
+  ],
+  "publicBytes": 3313799,
+  "verified": [
+    "production build",
+    "5 startup checks",
+    "Tamil and English static export",
+    "desktop1600px and phone390px/320px layout checks",
+    "whistle/flag/reveal sequence",
+    "welfare categories and keyboard controls",
+    "guidance dialog",
+    "announcements search and empty state",
+    "development before/after keyboard slider",
+    "OG image and local export asset paths"
+  ]
+}
